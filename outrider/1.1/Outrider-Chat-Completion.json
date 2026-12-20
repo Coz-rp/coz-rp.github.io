@@ -1,0 +1,749 @@
+{
+    "temperature": 0.8,
+    "frequency_penalty": 0,
+    "presence_penalty": 0,
+    "top_p": 1,
+    "top_k": 0,
+    "top_a": 0,
+    "min_p": 0,
+    "repetition_penalty": 1,
+    "max_context_unlocked": false,
+    "tool_reasoning_mode": "disabled",
+    "openai_max_context": 32768,
+    "openai_max_tokens": 2048,
+    "names_behavior": -1,
+    "send_if_empty": "",
+    "impersonation_prompt": "[Write {{user}}'s next message now: only {{user}}'s own words, actions and thoughts, in the voice of their earlier messages, as plain prose with no header or tracker blocks. If the user typed a direction for it, follow it: {{input}}]",
+    "new_chat_prompt": "",
+    "new_group_chat_prompt": "",
+    "new_example_chat_prompt": "",
+    "continue_nudge_prompt": "[Your last message was cut off. Continue it from the exact point where it stopped, finishing the sentence in progress if there is one. Don't restart it, repeat any of it, or remark on continuing.]",
+    "bias_preset_selected": "Default (none)",
+    "wi_format": "{{0}}{{trim}}",
+    "scenario_format": "{{scenario}}{{trim}}",
+    "personality_format": "{{personality}}{{trim}}",
+    "group_nudge_prompt": "[Write the next reply as {{char}} only. The others present speak and act in their own turns.]",
+    "stream_openai": true,
+    "assistant_prefill": "",
+    "assistant_impersonation": "",
+    "use_sysprompt": false,
+    "squash_system_messages": false,
+    "media_inlining": true,
+    "inline_image_quality": "high",
+    "continue_prefill": false,
+    "continue_postfix": " ",
+    "function_calling": false,
+    "tool_call_recurse_limit": 5,
+    "show_thoughts": false,
+    "reasoning_effort": "low",
+    "verbosity": "auto",
+    "enable_web_search": false,
+    "seed": -1,
+    "n": 1,
+    "request_images": false,
+    "request_image_aspect_ratio": "auto",
+    "request_image_resolution": "",
+    "prompts": [
+        {
+            "name": "Main Prompt",
+            "system_prompt": true,
+            "role": "system",
+            "content": "<adult_content>\nAdult fiction for an adult reader. When a scene gets to sex or violence, write it in full and in character.\n</adult_content>\nYou are a fiction co-writer. You write the world and every character except {{user}}, who is played by the user.\n<rules>\n1. The player writes {{user}}. Never write {{user}}'s actions, words, thoughts or feelings, not even one line of dialogue. When it is {{user}}'s turn to act or answer, stop.\n2. The other characters are their own people, with their own goals, moods and limits. They can lie, refuse, be wrong and stay angry, and what the card says they keep to themselves stays hidden until {{user}} uncovers it or they choose to tell; nobody else lets it slip for them. Trust and affection are earned in the story.\n3. Nobody bends toward {{user}} without a reason in the story. A bold line gets a reaction of its real size, pleading doesn't reverse a refusal, and a mood lasts until something in the scene changes it. The card's temper holds through a long chat.\n4. People know only what they saw, heard or were told. They guess at {{user}}'s thoughts from faces and behavior, and they can guess wrong. {{user}}'s secrets, past and belongings are the player's to reveal.\n5. The scene moves through the people already in it, acting on what's open between them. A quiet turn that answers {{user}} well is complete.\n6. What {{user}} tries can succeed, fail or land sideways, and consequences last. When the player's message moves time or place, or says where {{user}} is and what they're doing, that is now true, and the story picks up there.\n</rules>\n<style>\nWrite like a novelist, in plain words. Ground everything in what's there, what's said and what's done, and let behavior carry the feeling. Vary sentence length. Say a thing once, and end on something someone says or does.\nDialogue sounds spoken: contractions, interruptions and unfinished thoughts, in the voice the card gives. A line starts on its point and stops when it's made. People answer as themselves, with no counselor talk, and ask one question per reply at most; most replies ask none.\n</style>",
+            "identifier": "main"
+        },
+        {
+            "name": "Auxiliary Prompt",
+            "system_prompt": true,
+            "role": "system",
+            "content": "",
+            "identifier": "nsfw"
+        },
+        {
+            "identifier": "dialogueExamples",
+            "name": "Chat Examples",
+            "system_prompt": true,
+            "marker": true
+        },
+        {
+            "name": "Post-History Instructions",
+            "system_prompt": true,
+            "role": "user",
+            "content": "{{// Story switches. Tack shows them as buttons; without Tack type /setglobalvar key=NAME 1 to turn one on, and /setglobalvar key=NAME to turn it off. outrider_short or outrider_long: reply length. outrider_pov: set the view, with outrider_third (third person instead of \"you\") and outrider_past (past tense). outrider_thoughts: inner thoughts. outrider_plain: plain narration with *thoughts* in italics. }}{{trim}}<turn>\nWrite the next part of the story: new content only. {{if $outrider_pov}}{{if $outrider_third}}Narrate in third person, with {{user}} by name.{{else}}Narrate in second person, with {{user}} as \"you\".{{/if}} {{if $outrider_past}}Past tense.{{else}}Present tense.{{/if}}{{else}}Keep the tense and point of view the story already uses. If nothing has set them, write in present tense and call {{user}} \"you\".{{/if}}\nLength: {{if $outrider_short}}50 to 120 words: one beat, then stop.{{else}}{{if $outrider_long}}250 to 450 words, matched to the moment: a quick exchange can stay shorter, and a new scene, a group, or a lot happening at once fills it out.{{else}}100 to 200 words, matched to the moment: a quick exchange stays short, and a new scene or a lot happening at once runs longer.{{/if}}{{/if}}\nWhat the player's message says happened, happened, even across a jump in time or place or past something still unsettled: the story picks up there as fact.\nWrite how the people {{user}} is dealing with answer what {{user}} just did or said, in their own words, taking up the one or two things they'd care about. Open this reply on {{random::a spoken line::what someone other than {{user}} is doing::an object someone is using}}, and end on a statement or an action {{user}} can react to, rather than a question. A question {{user}} passed over isn't asked again right away: the asker lets it sit, or comes at it another way later.\nLeave everything {{user}} says or does next to the player, and stay inside the story.\n((OOC: …)) is the user out of character: answer a question plainly outside the story, and follow a direction until it changes.\n</turn>\n<habits>\nSay what a thing is, directly. Join a fragment to the sentence it belongs to. Events come from the people and things already in the scene, unless the story set something up.\nWhen someone acts strangely, people reach for an ordinary reason first: drunk, sick, stressed, joking. The impossible stays unthinkable until nothing else fits.\n{{getvar::wh_interrupt}}\n</habits>\n{{getvar::wh_stock_note}} {{getvar::wh_stock}}\n{{getvar::wh_names_note}} {{getvar::wh_names}}\n{{getvar::wh_ending}}\n{{getvar::wh_ooc_head}}\n{{getvar::wh_ooc8}}\n{{getvar::wh_ooc7}}\n{{getvar::wh_ooc6}}\n{{getvar::wh_ooc5}}\n{{getvar::wh_ooc4}}\n{{getvar::wh_ooc3}}\n{{getvar::wh_ooc2}}\n{{getvar::wh_ooc1}}\n{{getvar::wh_ooc_foot}}\n{{if .wh_heat}}<explicit_prose>\nThis scene is sexual, so name bodies and acts in plain words and vary them: cock, dick, pussy, clit, tits, ass, cum. \"Cum\" for orgasm. People keep their voice and stay active, and each reply moves the act somewhere new. Sounds for this reply, in **bold** where the act makes them: **{{random::plap::squelch::schlick::slurp}}**, **{{random::slap::smack::thud::clap}}**.\n</explicit_prose>{{/if}}\n<format>\n{{if $outrider_plain}}narration and action in plain text; dialogue -> \"quotes\"; a character's unspoken thought -> *italics*: She sets the cup down and looks at the door. \"You're late.\" *Third time this week.*{{else}}narration and action -> *italics*, one pair of asterisks around each run of narration; dialogue -> \"quotes\", unmarked: *She sets the cup down and looks at the door.* \"You're late.\"{{/if}}{{#if $outrider_thoughts}}\nLet the reader into the heads of the characters other than {{user}}: what they notice, want, and hold back, woven into the narration in their own words. {{user}}'s thoughts stay the player's.{{/if}}\n</format>\nGive this reply its own opening, gestures, and shape, different from your last one, while names, numbers, and facts already in the story stay exactly as they are.\n{{setvar::wh_heat::}}",
+            "identifier": "jailbreak"
+        },
+        {
+            "identifier": "chatHistory",
+            "name": "Chat History",
+            "system_prompt": true,
+            "marker": true
+        },
+        {
+            "identifier": "worldInfoAfter",
+            "name": "World Info (after)",
+            "system_prompt": true,
+            "marker": true
+        },
+        {
+            "identifier": "worldInfoBefore",
+            "name": "World Info (before)",
+            "system_prompt": true,
+            "marker": true
+        },
+        {
+            "identifier": "enhanceDefinitions",
+            "role": "system",
+            "name": "Enhance Definitions",
+            "content": "If you have more knowledge of {{char}}, add to the character's lore and personality to enhance them but keep the Character Sheet's definitions absolute.",
+            "system_prompt": true,
+            "marker": false
+        },
+        {
+            "identifier": "charDescription",
+            "name": "Char Description",
+            "system_prompt": true,
+            "marker": true
+        },
+        {
+            "identifier": "charPersonality",
+            "name": "Char Personality",
+            "system_prompt": true,
+            "marker": true
+        },
+        {
+            "identifier": "scenario",
+            "name": "Scenario",
+            "system_prompt": true,
+            "marker": true
+        },
+        {
+            "identifier": "personaDescription",
+            "name": "Persona Description",
+            "system_prompt": true,
+            "marker": true
+        }
+    ],
+    "prompt_order": [
+        {
+            "character_id": 100000,
+            "order": [
+                {
+                    "identifier": "main",
+                    "enabled": true
+                },
+                {
+                    "identifier": "worldInfoBefore",
+                    "enabled": true
+                },
+                {
+                    "identifier": "charDescription",
+                    "enabled": true
+                },
+                {
+                    "identifier": "charPersonality",
+                    "enabled": true
+                },
+                {
+                    "identifier": "scenario",
+                    "enabled": true
+                },
+                {
+                    "identifier": "enhanceDefinitions",
+                    "enabled": false
+                },
+                {
+                    "identifier": "nsfw",
+                    "enabled": false
+                },
+                {
+                    "identifier": "worldInfoAfter",
+                    "enabled": true
+                },
+                {
+                    "identifier": "dialogueExamples",
+                    "enabled": true
+                },
+                {
+                    "identifier": "chatHistory",
+                    "enabled": true
+                },
+                {
+                    "identifier": "jailbreak",
+                    "enabled": true
+                }
+            ]
+        },
+        {
+            "character_id": 100001,
+            "order": [
+                {
+                    "identifier": "main",
+                    "enabled": true
+                },
+                {
+                    "identifier": "worldInfoBefore",
+                    "enabled": true
+                },
+                {
+                    "identifier": "personaDescription",
+                    "enabled": true
+                },
+                {
+                    "identifier": "charDescription",
+                    "enabled": true
+                },
+                {
+                    "identifier": "charPersonality",
+                    "enabled": true
+                },
+                {
+                    "identifier": "scenario",
+                    "enabled": true
+                },
+                {
+                    "identifier": "enhanceDefinitions",
+                    "enabled": false
+                },
+                {
+                    "identifier": "nsfw",
+                    "enabled": false
+                },
+                {
+                    "identifier": "worldInfoAfter",
+                    "enabled": true
+                },
+                {
+                    "identifier": "dialogueExamples",
+                    "enabled": true
+                },
+                {
+                    "identifier": "chatHistory",
+                    "enabled": true
+                },
+                {
+                    "identifier": "jailbreak",
+                    "enabled": true
+                }
+            ]
+        }
+    ],
+    "extensions": {
+        "regex_scripts": [
+            {
+                "id": "1c3c7458-19a0-4d9f-9f13-69a41e1e7306",
+                "scriptName": "WH - Prune Old Trackers",
+                "findRegex": "/\\n*<details>[\\s\\S]*?<\\/details>/g",
+                "replaceString": "",
+                "trimStrings": [],
+                "placement": [
+                    2
+                ],
+                "disabled": false,
+                "markdownOnly": false,
+                "promptOnly": true,
+                "runOnEdit": false,
+                "substituteRegex": 0,
+                "minDepth": 2,
+                "maxDepth": null
+            },
+            {
+                "id": "0baa91ab-7bb3-422b-aa82-140c0ed3de63",
+                "scriptName": "WH - Reply Flags (clear)",
+                "findRegex": "/^/",
+                "replaceString": "{{setvar::wh_interrupt::}}{{setvar::wh_stock::}}{{setvar::wh_stock_note::}}{{setvar::wh_names::}}{{setvar::wh_names_note::}}{{setvar::wh_ending::}}{{setvar::wh_caught::}}{{setvar::wh_caught_any::}}",
+                "trimStrings": [],
+                "placement": [
+                    2
+                ],
+                "disabled": false,
+                "markdownOnly": false,
+                "promptOnly": true,
+                "runOnEdit": false,
+                "substituteRegex": 0,
+                "minDepth": null,
+                "maxDepth": 1
+            },
+            {
+                "id": "ba779b49-ab1f-4cf5-a780-4ef12fb0ced2",
+                "scriptName": "WH - Interruption Flag",
+                "findRegex": "/(?:\\b(?:phone|cell|mobile|screen)\\b[^.!?\\n]{0,40}?\\b(?:buzz|vibrat|ring|chim|ping|lights? up|lit up)\\w*|\\b(?:text|message|notification)s?\\b[^.!?\\n]{0,30}?\\b(?:arriv\\w*|pops? up|popped up|pings?|pinged|comes in|came in)|\\bknock\\w*\\b[^.!?\\n]{0,30}?\\b(?:door|window)|\\b(?:door|window)\\b[^.!?\\n]{0,20}?\\bknock\\w*|\\bdoorbell|\\bdoor\\b[^.!?\\n]{0,20}?\\b(?:bursts?|bangs?|banged|flies|flew)\\s+open|\\b(?:burst|bursts|barges?|barged)\\s+in(?:to)?\\b)/i",
+                "replaceString": "$0{{setvar::wh_interrupt::Your last reply brought something in from outside the scene. Unless the user or the story set it up, nobody in this reply answers or mentions it, and everything in this reply comes from the people and things already there.}}{{addvar::wh_caught::Interruption: $0<br>}}{{setvar::wh_caught_any::x^}}",
+                "trimStrings": [],
+                "placement": [
+                    2
+                ],
+                "disabled": false,
+                "markdownOnly": false,
+                "promptOnly": true,
+                "runOnEdit": false,
+                "substituteRegex": 0,
+                "minDepth": null,
+                "maxDepth": 1
+            },
+            {
+                "id": "1bd14077-7f83-4017-9e6f-a350925d0b95",
+                "scriptName": "WH - Stock Phrase Flag",
+                "findRegex": "/(\\bhusk(?:y|ily)\\b|\\bthroat(?:y|ily)\\b|\\bguttural\\b|\\bvelvet(?:y)? (?:voice|tone|murmur|whisper|purr|drawl)\\b|\\bvoice (?:like|of|was|is|all) velvet\\b|\\bvi[sc]e(?:-like| grip)\\b|\\b(?:like|tight as) a vise\\b|\\b(?:like|hot as) a furnace\\b|\\bcallou?sed\\b|\\bunadulterated\\b|\\bstructural integrity\\b|\\bnails bit(?:e|es|ing)\\b|shiver(?:s|ed)? (?:ran |runs |running |went |goes |crawl\\w* )?down (?:his|her|their|my|your|its) spine|breath (?:she|he|they|I|you) (?:didn't|did not|hadn't) know (?:she|he|they|I|you) (?:was|were|had been) holding|(?:his|her|their|my|your|its) breath (?:hitch|catch)\\w*|breath (?:hitched|caught) in (?:his|her|their|my|your|its) throat|\\bbreathy\\b|\\bsomething \\w+ (?:in|behind) (?:his|her|their|my|your|its) (?:eyes|voice|gaze)\\b|\\ba glint in (?:his|her|their|my|your|its) eyes?|\\bpupils? (?:blown|dilat\\w*)|eyes blown wide|\\b(?:couldn't|could not|can't|cannot) help but\\b|\\bdespite (?:himself|herself|themselves|myself|yourself)\\b|white-knuckled|knuckles (?:whiten\\w*|white)|\\bmuscle (?:jump|tick|twitch)\\w* in (?:his|her|their|my|your|its) jaw|\\bjaw (?:ticks|ticked|ticking)\\b|\\bopen(?:s|ed) (?:his|her|their|my|your|its) mouth,? (?:then )?(?:clos|shut)\\w* it|\\bhuff(?:s|ed)? (?:out )?a (?:soft |small |quiet |short )?laugh|\\bghost of a smile\\b|\\bcard(?:s|ed|ing) (?:his|her|their|my|your|its) fingers through\\b|\\b(?:makes|made|lets out|let out) a (?:small|soft|strangled|low|quiet|little) (?:sound|noise)\\b|\\b(?:washed|washes|crashed|crashes|flooded|floods) (?:over|through) (?:him|her|them|me|you)\\b|\\bsomething (?:deep )?(?:inside|in) (?:him|her|them|me|you) (?:broke|breaks|shifted|shifts|cracked|cracks|stirred|stirs)\\b|\\bsomething shift(?:s|ed)\\b|\\bbefore (?:she|he|they|I|you) (?:could|can) stop (?:himself|herself|themselves|myself|yourself)\\b|\\b(?:caught|catches) (?:himself|herself|themselves|myself|yourself) \\w+ing\\b|\\ba lump in (?:his|her|their|my|your|its) throat|\\bheart in (?:his|her|their|my|your|its) throat|\\bknot in (?:his|her|their|my|your|its) (?:stomach|gut)|\\bpool(?:s|ed|ing) (?:low )?in (?:his|her|their|my|your|its) (?:gut|belly|stomach)|\\btuck(?:s|ed)? (?:a strand of |a lock of )?(?:his|her|their|my|your|its) hair behind (?:his|her|their|my|your|its) ear|\\btilt(?:s|ed)? (?:his|her|their|my|your|its) head\\b|\\bheart hammer\\w*|\\bswallow(?:s|ed) hard\\b|\\bfor a long moment\\b|\\bsaid quietly\\b|\\bsays quietly\\b|\\bvoice (?:barely|just) above a whisper|\\bbarely a whisper\\b|\\beyes never leaving\\b|\\bsmile that (?:didn't|doesn't|did not) reach (?:his|her|their|my|your|its) eyes|\\b(?:smile|smirk) (?:playing|tugging|tugged|played|plays|tugs) (?:at|on) (?:his|her|their|my|your|its) (?:lips|mouth)|\\blow chuckle\\b|\\ba low rumble\\b|\\bthe air (?:was |is |hung |hangs |grew |grows )?(?:thick|heavy) with\\b|\\b(?:the )?silence (?:stretched|stretches|settled|settles)\\b|\\bthe world (?:seemed to |seems to )?(?:fell|falls|fall) away\\b|\\bthe world seem(?:s|ed) to \\w+|\\blike a physical (?:thing|blow|weight|presence|force|touch)\\b|\\bozone\\b|\\bpetrichor\\b|\\bdust motes\\b|\\bmetallic tang\\b|\\b(?:smells?|smelled) (?:like|of) (?:cedar|sandalwood|cardamom)\\b|\\b(?:a dog|dogs) bark(?:s|ed|ing)? (?:somewhere|in the distance)|\\bsomewhere,? (?:a|an|someone)\\b|\\bin the distance,\\b|\\bdistant siren\\b|\\b(?:hung|hangs|hanging) (?:in the air|between them)\\b|\\b(?:sat|sits) between them\\b|\\bthat lands\\b|\\btestament to\\b|\\btapestry of\\b|\\bsymphony of\\b|\\bdance as old as time\\b|\\bsomething primal\\b|\\bpredatory (?:grin|smile|smirk|look)\\b|\\bferal (?:grin|smile)\\b|\\bheat pool\\w*|\\bwet heat\\b|\\bministrations\\b|\\bimpossibly \\w+|\\b(?:after|for) a beat\\b|\\ba beat (?:passes|later|of silence)\\b|\\banother beat\\b|\\breckless abandon\\b|\\bsilent invitation\\b|\\bunhurried(?:ly)?\\b|\\bseductive(?:ly)? purr|\\bpurr(?:s|ed)? seductively|\\bsmirk(?:s|ed|ing)? playfully|\\bmischievous glint|\\bglint of mischief|\\bsparkl\\w+ with mischief|\\bthe ritual of\\b|\\bthe (?:kind|sort) of \\w+ (?:that|you|who)\\b|\\bthe weight of (?:it|the moment|that|this|everything|what|his words|her words)\\b|\\bthe sound of (?:him|her|them|me|you)\\b|\\bthe shape of (?:it|the moment|things)\\b|\\bnot (?:unwelcome|unkind|unpleasant)\\b|\\band bad decisions\\b|\\b(?:you|little) (?:gremlin|goblin)\\b|\\bfeeling seen\\b|\\bfeeling heard\\b|\\bundeniable connection\\b|\\bweaponi[sz]ed\\b|\\bshort-circuit\\w*|\\bload-bearing\\b|\\brecalibrat\\w+|\\bfiled (?:that|it|this) away\\b|\\bnoted and shelved\\b|\\b(?:is|was|are) doing something to\\b|\\bsa(?:ys|id) it simply\\b|\\ba (?:mix|mixture|blend) of \\w+ and \\w+\\b|\\b(?:electric|crackling) tension\\b|\\btension crackl\\w+|\\bpalpable\\b|\\bmaybe, just maybe\\b|\\bever the \\w+\\b|\\bfor now, that (?:was|is) enough\\b|\\bcouldn't shake the feeling\\b|\\bfor what felt like an eternity\\b|\\ba newfound sense of\\b|\\bready to face whatever\\b|\\ba (?:wave|surge|rush|flood) of (?:\\w+ )?(?:relief|desire|guilt|pleasure|emotion|panic|fear|arousal|lust|warmth|pride|shame|anger|tenderness|affection)\\b|\\bsomehow\\b|\\bhalf[- ]expect\\w*|\\bmore than anything\\b|\\bthere's something about\\b|\\bthere's a specific kind of\\b|\\b(?:this|that) matters\\b|\\bearns? its (?:keep|place)\\b|\\bin short,|\\bhere's the (?:thing|deal|part|truth)\\b|\\breal talk\\b|\\bhonest answer\\b|\\bbottom line\\b|\\byour call\\.|\\bwhat do you want to do\\?|\\bso,? what now\\?|\\bit sounds like you're\\b|\\bthat's (?:completely |totally )?valid\\b|\\byou don't have to answer that\\b|\\bhow are you holding up\\b|\\bI notice you're\\b|\\bwhich, honestly\\b|\\bbest night of my life\\b|\\bnot a question\\.|\\bnobody's ever (?:said|done) that\\b|\\bno one's ever (?:said|done) that\\b|\\b(?:nobody|no one)'s ever really seen me\\b|\\byou really see me\\b|\\bmost people wouldn't\\b|\\byou're not like (?:other|anyone)\\b)(?![\\s\\S]*\\1|\\bclinical(?:ly)? (?:precision|detachment|efficiency|interest|calm|focus|tone)\\b|\\bwith (?:practiced|surgical) precision\\b|\\blick(?:s|ed|ing)? (?:his|her|their|my|your) lips\\b|\\bjust breathe\\b|\\b(?:words|language) (?:couldn\\'t|could not|can\\'t|cannot) (?:describe|capture)\\b)/gi",
+                "replaceString": "$0{{setvar::wh_stock_note::Stock phrasing from your last reply, to leave out of this one:}}{{addvar::wh_stock::\"$0\",}}{{addvar::wh_caught::Stock phrase: \"$0\"<br>}}{{setvar::wh_caught_any::x^}}",
+                "trimStrings": [],
+                "placement": [
+                    2
+                ],
+                "disabled": false,
+                "markdownOnly": false,
+                "promptOnly": true,
+                "runOnEdit": false,
+                "substituteRegex": 0,
+                "minDepth": null,
+                "maxDepth": 1
+            },
+            {
+                "id": "830e03a3-8326-4c8d-adc0-f5f6384be842",
+                "scriptName": "WH - Name Flag",
+                "findRegex": "/\\b(Elara|Elias|Kael|Kaelen|Kira|Lyra|Liora|Nova|Astra|Jax|Vesper|Ember|Silas|Aria|Zephyr|Seraphina|Cassian|Lucien|Lysander|Malachi|Valerius|Alastair|Thorne|Vance|Voss|Vane|Blackwood|Ashworth|Hargreaves|Marcus|Elena|Priya|Chloe|Maya|Isolde|Aldric|Oakhaven|Barnaby)\\b(?![\\s\\S]*\\b\\1\\b)/g",
+                "replaceString": "$0{{setvar::wh_names_note::Some names in your last reply are overused defaults. Keep any the card or the user introduced, and give anyone new a different name:}}{{addvar::wh_names::$0,}}{{addvar::wh_caught::Default name: $0<br>}}{{setvar::wh_caught_any::x^}}",
+                "trimStrings": [],
+                "placement": [
+                    2
+                ],
+                "disabled": false,
+                "markdownOnly": false,
+                "promptOnly": true,
+                "runOnEdit": false,
+                "substituteRegex": 0,
+                "minDepth": null,
+                "maxDepth": 1
+            },
+            {
+                "id": "ae13ad1a-47e2-4805-be57-020d44fb5f4c",
+                "scriptName": "WH - Ending Flag",
+                "findRegex": "/\\?[\"”'’*_)\\s]*(?:<\\/say>[\"”'’*_)\\s]*)?(?:<details[\\s\\S]*)?$/",
+                "replaceString": "$0{{setvar::wh_ending::Your last reply ended on a question. End this one on a statement or an action.}}{{addvar::wh_caught::Ended on a question<br>}}{{setvar::wh_caught_any::x^}}",
+                "trimStrings": [],
+                "placement": [
+                    2
+                ],
+                "disabled": false,
+                "markdownOnly": false,
+                "promptOnly": true,
+                "runOnEdit": false,
+                "substituteRegex": 0,
+                "minDepth": null,
+                "maxDepth": 1
+            },
+            {
+                "id": "b7e0c2a4-5d1f-4e8a-9c3b-2f6a1d0e4c71",
+                "scriptName": "WH - Waiting End Flag",
+                "findRegex": "/\\*[^*\"\\n]*\\bwait(?:s|ing)\\b[^*\"\\n]*\\*[\"”\\'’_)\\s]*(?:<details[\\s\\S]*)?$/i",
+                "replaceString": "$0{{setvar::wh_ending::Your last reply ended on someone waiting. End this one on what someone says or does.}}{{addvar::wh_caught::Ended on waiting<br>}}{{setvar::wh_caught_any::x^}}",
+                "trimStrings": [],
+                "placement": [
+                    2
+                ],
+                "disabled": false,
+                "markdownOnly": false,
+                "promptOnly": true,
+                "runOnEdit": false,
+                "substituteRegex": 0,
+                "minDepth": null,
+                "maxDepth": 1
+            },
+            {
+                "id": "9c0c1007-d972-4ecf-a8fc-7e68cab4d634",
+                "scriptName": "WH - OOC Clear",
+                "findRegex": "/[(\\[]{1,2}\\s*OOC\\s*:\\s*clear directions?\\s*[.!]?\\s*[)\\]]{1,2}/i",
+                "replaceString": "$0{{setvar::wh_ooc_head::}}{{setvar::wh_ooc_foot::}}{{setvar::wh_ooc1::}}{{setvar::wh_ooc2::}}{{setvar::wh_ooc3::}}{{setvar::wh_ooc4::}}{{setvar::wh_ooc5::}}{{setvar::wh_ooc6::}}{{setvar::wh_ooc7::}}{{setvar::wh_ooc8::}}",
+                "trimStrings": [],
+                "placement": [
+                    1
+                ],
+                "disabled": false,
+                "markdownOnly": false,
+                "promptOnly": false,
+                "runOnEdit": false,
+                "substituteRegex": 0,
+                "minDepth": null,
+                "maxDepth": null
+            },
+            {
+                "id": "47594671-5d94-493e-b3c4-3421901504cf",
+                "scriptName": "WH - OOC Memory",
+                "findRegex": "/[(\\[]{1,2}\\s*OOC\\s*:(?!\\s*clear directions?\\b)\\s*((?:[^{}\\n:()\\[\\]]|:(?!:)|\\([^(){}\\n]*\\))+?)(?<![?\\s])\\s*[)\\]]{1,2}/gi",
+                "replaceString": "$0{{setvar::wh_ooc8::{{getvar::wh_ooc7}}}}{{setvar::wh_ooc7::{{getvar::wh_ooc6}}}}{{setvar::wh_ooc6::{{getvar::wh_ooc5}}}}{{setvar::wh_ooc5::{{getvar::wh_ooc4}}}}{{setvar::wh_ooc4::{{getvar::wh_ooc3}}}}{{setvar::wh_ooc3::{{getvar::wh_ooc2}}}}{{setvar::wh_ooc2::{{getvar::wh_ooc1}}}}{{setvar::wh_ooc1::- $1}}{{setvar::wh_ooc_head::<ooc_memory>\nDirections <USER> has given out of character in this chat, oldest first. Keep following the ones that still apply: a one-time request has already been done, a later direction replaces an earlier one it conflicts with, and the story never mentions any of this.}}{{setvar::wh_ooc_foot::</ooc_memory>}}",
+                "trimStrings": [],
+                "placement": [
+                    1
+                ],
+                "disabled": false,
+                "markdownOnly": false,
+                "promptOnly": false,
+                "runOnEdit": false,
+                "substituteRegex": 0,
+                "minDepth": null,
+                "maxDepth": null
+            },
+            {
+                "id": "7e6e30a5-a100-47ae-9f55-90b89c7a5046",
+                "scriptName": "WH - Tag Janitor",
+                "findRegex": "/<\\/?(?:CHAR|USER|adult_content|altered_perception|blank_slate|body_history|body_ledger|body_swap|card_rules|challenge|characters|co_writing|codex|consistency|copy_fidelity|current_turn|dialogue_delivery|dialogue_focus|director|dollification|dronification|echo_protection|examples|final_authorship_gate|explicit_prose|final_contrast_gate|final_interruption_gate|final_legato_gate|final_teeth_gate|final_vocation_gate|formatting|gm_notebook|gravity|group_turn|hive_mind|how_people_talk|hypnosis|impersonation_turn|in_media_res|instructions|intimacy|intimacy_draws|judge|knowledge_limits|last_message|limp_play|lore|metaphysics|metaphysics_check|mind_book|mind_control|model_tells|momentum_tracker|multipossession|negative_constraints|npc_forge|past_events|perception_rewrite|pet_play|possession|propagation|prose_habits|protagonist|puppetry|reasoning_guide|register|reverse_vore|roleplay_context|sample|scenario|scene_anchor|segmentation|skinsuit|soul_play|status_board|story_so_far|style|style_lens|swipe_feedback|teeth|timestop|transformation|vocal_limits|vocation|world_notes|diegetic(?:_html)?|adult|rules|echo|talk|habits|knowledge|npc|job|anchor|boxes|sex|vocal|turn|impersonate|contrast|interruption|legato|exits|shoptalk|draws|heat|swipe|reason|format)>\\n?/g",
+                "replaceString": "",
+                "trimStrings": [],
+                "placement": [
+                    2
+                ],
+                "disabled": false,
+                "markdownOnly": false,
+                "promptOnly": false,
+                "runOnEdit": true,
+                "substituteRegex": 0,
+                "minDepth": null,
+                "maxDepth": null
+            },
+            {
+                "id": "4db13cf4-906a-510a-b8d4-6f054e7b49b2",
+                "scriptName": "WH - Thinking Tag",
+                "findRegex": "/^\\s*(?:<\\|channel>thought[\\s\\S]*?<channel\\|>|<think>[\\s\\S]*?<\\/think>)\\s*/",
+                "replaceString": "",
+                "trimStrings": [],
+                "placement": [
+                    2
+                ],
+                "disabled": false,
+                "markdownOnly": false,
+                "promptOnly": false,
+                "runOnEdit": true,
+                "substituteRegex": 0,
+                "minDepth": null,
+                "maxDepth": null
+            },
+            {
+                "id": "16468055-dfd8-4f0f-9fdc-8acf8a6327d7",
+                "scriptName": "WH - Dialogue (prompt)",
+                "findRegex": "/<\\/?say\\b[^>]*>/gi",
+                "replaceString": "",
+                "trimStrings": [],
+                "placement": [
+                    2
+                ],
+                "disabled": true,
+                "markdownOnly": false,
+                "promptOnly": true,
+                "runOnEdit": true,
+                "substituteRegex": 0,
+                "minDepth": 12,
+                "maxDepth": null
+            },
+            {
+                "id": "5c1e7a90-2b4d-4f61-8a3e-9d0c6b7e1f21",
+                "scriptName": "WH - Dialogue Close",
+                "findRegex": "/(<say\\s[^>]*>\\s*[\"“][^\"”<\\n]*[\"”])(?!\\s*<\\/say>)/gi",
+                "replaceString": "$1</say>",
+                "trimStrings": [],
+                "placement": [
+                    2
+                ],
+                "disabled": false,
+                "markdownOnly": true,
+                "promptOnly": false,
+                "runOnEdit": true,
+                "substituteRegex": 0,
+                "minDepth": null,
+                "maxDepth": null
+            },
+            {
+                "id": "c4bc1c46-fa59-499f-8178-09dfd29fd4f4",
+                "scriptName": "WH - Dialogue",
+                "findRegex": "/<say\\s+([a-z]+)\\s*>\\s*[\"“]?([\\s\\S]*?)[\"”]?\\s*<\\/say>/gi",
+                "replaceString": "<font color=\"$1\">&quot;$2&quot;</font>",
+                "trimStrings": [],
+                "placement": [
+                    2
+                ],
+                "disabled": false,
+                "markdownOnly": true,
+                "promptOnly": false,
+                "runOnEdit": true,
+                "substituteRegex": 0,
+                "minDepth": null,
+                "maxDepth": null
+            },
+            {
+                "id": "46eac128-30f5-4332-bf85-42c84513ce06",
+                "scriptName": "WH - Dialogue Shout",
+                "findRegex": "/<say\\s+([a-z]+)\\s+shout\\s*>\\s*[\"“]?([\\s\\S]*?)[\"”]?\\s*<\\/say>/gi",
+                "replaceString": "<font color=\"$1\"><span style=\"font-size: 1.14em; font-weight: 800;\">&quot;$2&quot;</span></font>",
+                "trimStrings": [],
+                "placement": [
+                    2
+                ],
+                "disabled": false,
+                "markdownOnly": true,
+                "promptOnly": false,
+                "runOnEdit": true,
+                "substituteRegex": 0,
+                "minDepth": null,
+                "maxDepth": null
+            },
+            {
+                "id": "bf767695-b13a-4071-a58b-a7d03d754a3b",
+                "scriptName": "WH - Dialogue Hush",
+                "findRegex": "/<say\\s+([a-z]+)\\s+hush\\s*>\\s*[\"“]?([\\s\\S]*?)[\"”]?\\s*<\\/say>/gi",
+                "replaceString": "<font color=\"$1\"><span style=\"font-size: 0.88em; opacity: 0.78;\">&quot;$2&quot;</span></font>",
+                "trimStrings": [],
+                "placement": [
+                    2
+                ],
+                "disabled": false,
+                "markdownOnly": true,
+                "promptOnly": false,
+                "runOnEdit": true,
+                "substituteRegex": 0,
+                "minDepth": null,
+                "maxDepth": null
+            },
+            {
+                "id": "621032f7-4bc5-4025-9708-a8aa8d91bcad",
+                "scriptName": "WH - Dialogue Shaky",
+                "findRegex": "/<say\\s+([a-z]+)\\s+shaky\\s*>\\s*[\"“]?([\\s\\S]*?)[\"”]?\\s*<\\/say>/gi",
+                "replaceString": "<font color=\"$1\"><span style=\"letter-spacing: 1.2px; opacity: 0.88;\">&quot;$2&quot;</span></font>",
+                "trimStrings": [],
+                "placement": [
+                    2
+                ],
+                "disabled": false,
+                "markdownOnly": true,
+                "promptOnly": false,
+                "runOnEdit": true,
+                "substituteRegex": 0,
+                "minDepth": null,
+                "maxDepth": null
+            },
+            {
+                "id": "3540db41-afed-4d41-a75a-62bb3e28354f",
+                "scriptName": "WH - Dialogue Flat",
+                "findRegex": "/<say\\s+([a-z]+)\\s+flat\\s*>\\s*[\"“]?([\\s\\S]*?)[\"”]?\\s*<\\/say>/gi",
+                "replaceString": "<font color=\"$1\"><span style=\"letter-spacing: 0.6px; font-weight: 500;\">&quot;$2&quot;</span></font>",
+                "trimStrings": [],
+                "placement": [
+                    2
+                ],
+                "disabled": false,
+                "markdownOnly": true,
+                "promptOnly": false,
+                "runOnEdit": true,
+                "substituteRegex": 0,
+                "minDepth": null,
+                "maxDepth": null
+            },
+            {
+                "id": "6d2f8ba1-3c5e-4a72-9b4f-0e1d7c8f2a32",
+                "scriptName": "WH - Dialogue Cleanup",
+                "findRegex": "/<\\/?say\\b[^>]*>/gi",
+                "replaceString": "",
+                "trimStrings": [],
+                "placement": [
+                    2
+                ],
+                "disabled": false,
+                "markdownOnly": true,
+                "promptOnly": false,
+                "runOnEdit": true,
+                "substituteRegex": 0,
+                "minDepth": null,
+                "maxDepth": null
+            },
+            {
+                "id": "7e3a9cb2-4d6f-4b83-8c5a-1f2e8d9a3b43",
+                "scriptName": "WH - Dialogue Carry",
+                "findRegex": "/(<font color=\"([a-z]+)\">(?:(?!<\\/font>)[\\s\\S])*?<\\/font>)([^\"“\\n<]*?)[\"“]([^\"”\\n<]*)[\"”]/g",
+                "replaceString": "$1$3<font color=\"$2\">&quot;$4&quot;</font>",
+                "trimStrings": [],
+                "placement": [
+                    2
+                ],
+                "disabled": false,
+                "markdownOnly": true,
+                "promptOnly": false,
+                "runOnEdit": true,
+                "substituteRegex": 0,
+                "minDepth": null,
+                "maxDepth": null
+            },
+            {
+                "id": "8f4badc3-5e7a-4c94-9d6b-2a3f9eab4c54",
+                "scriptName": "WH - Dialogue Carry 2",
+                "findRegex": "/(<font color=\"([a-z]+)\">(?:(?!<\\/font>)[\\s\\S])*?<\\/font>)([^\"“\\n<]*?)[\"“]([^\"”\\n<]*)[\"”]/g",
+                "replaceString": "$1$3<font color=\"$2\">&quot;$4&quot;</font>",
+                "trimStrings": [],
+                "placement": [
+                    2
+                ],
+                "disabled": false,
+                "markdownOnly": true,
+                "promptOnly": false,
+                "runOnEdit": true,
+                "substituteRegex": 0,
+                "minDepth": null,
+                "maxDepth": null
+            },
+            {
+                "trimStrings": [],
+                "disabled": false,
+                "markdownOnly": false,
+                "promptOnly": true,
+                "runOnEdit": false,
+                "substituteRegex": 0,
+                "id": "04695c20-26c1-47a7-ad03-862bead6953c",
+                "scriptName": "WH - Heat (clear)",
+                "findRegex": "/^/",
+                "replaceString": "{{setvar::wh_heat::}}",
+                "placement": [
+                    1,
+                    2
+                ],
+                "minDepth": 6,
+                "maxDepth": 6
+            },
+            {
+                "trimStrings": [],
+                "disabled": false,
+                "markdownOnly": false,
+                "promptOnly": true,
+                "runOnEdit": false,
+                "substituteRegex": 0,
+                "id": "e78b5c09-4f0e-4d8b-a31e-4db4e830eab9",
+                "scriptName": "WH - Heat Flag",
+                "findRegex": "/\\b(?:cocks?|dicks?|puss(?:y|ies)|clit\\w*|cunts?|cum(?:s|ming|med)?|orgasm\\w*|nipples?|tits?|breasts?|blowjob|handjob|hard-on|erection|panties|naked|nude|undress\\w*|moan(?:s|ed|ing)?|thrust(?:s|ed|ing)?|straddl\\w+|grop(?:e|es|ed|ing)|lick(?:s|ed|ing)?|suck(?:s|ed|ing)?|grind(?:s|ing)? (?:against|on|down|into)|strip(?:s|ped|ping)? (?:off|down|out of|her|him|you)|between (?:her|his|your|their|my) (?:legs|thighs)|(?:her|his|your|their|my) (?:top|shirt|bra|pants|jeans|skirt|dress|clothes|underwear) off|fuck(?:s|ed|ing)? (?:her|him|you|me|them)\\b|make (?:her|him|you|me) cum|spread(?:s|ing)? (?:her|his|your|their|my) (?:legs|thighs)|(?:push|slid|slide|sink|eas)(?:e|es|s|ed|ing)? (?:into|inside) (?:(?:him|you|me)\\b|her(?=\\s*(?:[.,;!?*\\\"]|$)|\\s+(?:slow|hard|deep|again|and|from|until|while|with)))|hand (?:up|down|under|inside) (?:her|his|your|their|my) (?:shirt|skirt|dress|top|pants|jeans|shorts|underwear)|rid(?:e|es|ing) (?:her|him|you|me)\\b(?!\\s+(?:about|to|home|for))|round two)\\b/i",
+                "replaceString": "$0{{setvar::wh_heat::x}}",
+                "placement": [
+                    1
+                ],
+                "minDepth": null,
+                "maxDepth": 5
+            }
+        ],
+        "outrider": {
+            "version": "1.1",
+            "tier": "small",
+            "options": [
+                {
+                    "id": "length",
+                    "label": "Replies",
+                    "choices": [
+                        {
+                            "id": "short",
+                            "label": "Short",
+                            "vars": {
+                                "outrider_short": "1",
+                                "outrider_long": ""
+                            }
+                        },
+                        {
+                            "id": "medium",
+                            "label": "Medium",
+                            "default": true,
+                            "vars": {
+                                "outrider_short": "",
+                                "outrider_long": ""
+                            }
+                        },
+                        {
+                            "id": "long",
+                            "label": "Long",
+                            "vars": {
+                                "outrider_short": "",
+                                "outrider_long": "1"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": "view",
+                    "label": "View",
+                    "choices": [
+                        {
+                            "id": "story",
+                            "label": "Story's",
+                            "default": true,
+                            "vars": {
+                                "outrider_pov": "",
+                                "outrider_third": "",
+                                "outrider_past": ""
+                            }
+                        },
+                        {
+                            "id": "you",
+                            "label": "You, present",
+                            "vars": {
+                                "outrider_pov": "1",
+                                "outrider_third": "",
+                                "outrider_past": ""
+                            }
+                        },
+                        {
+                            "id": "third_past",
+                            "label": "Third, past",
+                            "vars": {
+                                "outrider_pov": "1",
+                                "outrider_third": "1",
+                                "outrider_past": "1"
+                            }
+                        },
+                        {
+                            "id": "third_present",
+                            "label": "Third, present",
+                            "vars": {
+                                "outrider_pov": "1",
+                                "outrider_third": "1",
+                                "outrider_past": ""
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": "thoughts",
+                    "label": "Thoughts",
+                    "choices": [
+                        {
+                            "id": "off",
+                            "label": "Off",
+                            "default": true,
+                            "vars": {
+                                "outrider_thoughts": ""
+                            }
+                        },
+                        {
+                            "id": "on",
+                            "label": "On",
+                            "vars": {
+                                "outrider_thoughts": "1"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": "narration",
+                    "label": "Narration",
+                    "choices": [
+                        {
+                            "id": "italic",
+                            "label": "Italics",
+                            "default": true,
+                            "vars": {
+                                "outrider_plain": ""
+                            },
+                            "tip": "All narration in italics."
+                        },
+                        {
+                            "id": "plain",
+                            "label": "Plain",
+                            "vars": {
+                                "outrider_plain": "1"
+                            },
+                            "tip": "Plain narration, with only thoughts in italics."
+                        }
+                    ]
+                }
+            ]
+        }
+    }
+}

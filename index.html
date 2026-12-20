@@ -253,6 +253,10 @@
   .outrider h3.sub{font-size:1.2rem;margin:34px 0 6px}
   .outrider p.sub{color:var(--mut);font-size:.92rem;margin-bottom:14px;max-width:640px}
   .outrider ol.steps li::before{background:var(--grad)}
+  .outrider .pdls{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px} .outrider .pdls .btn{padding:10px 14px;font-size:.88rem}
+  .outrider .chips.odl{margin-top:14px} .outrider .chips.odl .chip{color:var(--ink)}
+  .outrider h3.sub#tack{margin-top:30px} .outrider .install{border-color:rgba(var(--gr-rgb),.35);margin-bottom:0} .outrider .urlrow code{color:#c9f6d8}
+  .otable table.slim{min-width:0}
   .otable{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
   .otable table{width:100%;min-width:760px;border-collapse:collapse;font-size:.82rem}
   .otable th{text-align:left;font:600 .7rem Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);
@@ -430,27 +434,47 @@
   <div class="wrap">
     <div class="ohead">
       <div class="copy">
-        <div class="eyebrow">For Local Models · 1.0</div>
+        <div class="eyebrow">For Local Models · 1.1</div>
         <h2 class="olock"><span class="name">Outrider</span><span class="word"><b>PRESETS</b></span></h2>
-        <p class="lede">Roleplay presets for the models you run on your own graphics card: Gemma, Mistral, Llama, and Qwen, in Text Completion with KoboldCpp. They're small on purpose. A local model follows a short prompt in plain sentences far more closely than a long one, so that's what it gets.</p>
+        <p class="lede">Roleplay presets for the models you run yourself: Gemma, Mistral, Llama, Qwen, and their finetunes, in Text Completion or Chat Completion. They're small on purpose. A local model follows a short prompt in plain sentences far more closely than a long one, so that's what it gets. Tack, the companion extension, sets them up for your model in one click.</p>
       </div>
       <div class="ocoz"><img src="img/outrider-coz.webp" alt="" width="864" height="1344"></div>
     </div>
     <div class="grid">
       <div class="pcard">
-        <span class="tag">About 730 tokens</span>
+        <span class="tag">About 930 tokens</span>
         <h3>Outrider</h3>
-        <p class="for">For small models, <a href="#outrider-models">listed below</a></p>
-        <p>A short set of plain rules that small and mid-size models actually follow. The download has the system prompt, both sampler presets, the two templates, a KoboldCpp config per model, and the setup guide.</p>
-        <a class="btn primary pdl" href="outrider/Outrider-1.0.zip" download="Outrider 1.0.zip">↓ Download Outrider 1.0</a>
+        <p class="for">For small and mid-size models, <a href="#outrider-models">listed below</a></p>
+        <p>A short set of plain rules that small models actually follow. Outrider Mistral is the same preset at Mistral's settings, for Mistral models and their finetunes.</p>
+        <div class="pdls">
+          <a class="btn primary" href="outrider/1.1/Outrider-Text-Completion.json" download="Outrider (Text Completion).json">↓ Text Completion</a>
+          <a class="btn ghost" href="outrider/1.1/Outrider-Chat-Completion.json" download="Outrider (Chat Completion).json">↓ Chat Completion</a>
+        </div>
       </div>
       <div class="pcard">
-        <span class="tag">About 4,070 tokens</span>
+        <span class="tag">About 4,000 tokens</span>
         <h3>Outrider Heavy</h3>
         <p class="for">For large models, <a href="#outrider-models">listed below</a></p>
-        <p>A much larger rule set, compressed, for models that can carry it. The download has the system prompt, the sampler preset, a Chat Completion version with every block as a switch, the template, the KoboldCpp config, and the setup guide.</p>
-        <a class="btn primary pdl" href="outrider/Outrider-Heavy-1.0.zip" download="Outrider Heavy 1.0.zip">↓ Download Outrider Heavy 1.0</a>
+        <p>The full rule set, compressed, for models that can carry it, at 16K context or more. It's also strong on cheaper cloud models such as DeepSeek.</p>
+        <div class="pdls">
+          <a class="btn primary" href="outrider/1.1/Outrider-Heavy-Text-Completion.json" download="Outrider Heavy (Text Completion).json">↓ Text Completion</a>
+          <a class="btn ghost" href="outrider/1.1/Outrider-Heavy-Chat-Completion.json" download="Outrider Heavy (Chat Completion).json">↓ Chat Completion</a>
+        </div>
       </div>
+    </div>
+    <div class="chips odl">
+      <a class="chip" href="outrider/1.1/Outrider-Mistral-Text-Completion.json" download="Outrider Mistral (Text Completion).json">↓ Outrider Mistral (Text Completion)</a>
+      <a class="chip" href="outrider/Outrider-1.1.zip" download="Outrider 1.1.zip">↓ Everything in one zip</a>
+      <a class="chip" href="outrider/1.1/Outrider-Story-Switches-Quick-Reply.json" download="Outrider story switches (Quick Reply).json">↓ Story button (Quick Reply)</a>
+      <a class="chip" href="outrider/1.1/README.md" download="README.md">↓ README</a>
+    </div>
+
+    <h3 class="sub" id="tack">Tack, the companion extension</h3>
+    <p class="sub">One switch. Tack sets up Text Completion for your model in one click (templates, context size, and the Outrider preset that fits), puts the story switches on buttons, and keeps long chats fast and remembered. It works with any preset, and the presets work without it.</p>
+    <div class="install">
+      <div class="step">In SillyTavern, open <b>Extensions</b> → <b>Install extension</b>, and paste:</div>
+      <div class="urlrow"><code id="tackurl">https://github.com/Coz-rp/SillyTavern-Tack</code><button type="button" class="copybtn" data-copy="tackurl">Copy</button></div>
+      <div class="after">Then connect to your model, open the Tack drawer, and click <b>Set up</b>. Using a preset of your own? Click <b>Keep my preset</b> instead. <a href="https://github.com/Coz-rp/SillyTavern-Tack" target="_blank" rel="noopener" style="color:var(--accent)">Source and README on GitHub ↗</a></div>
     </div>
 
     <ul class="oticks">
@@ -458,66 +482,40 @@
       <li>It doesn't write for your character.</li>
       <li>It keeps your story's point of view and tense.</li>
       <li>Explicit wording is sent only once you go there.</li>
+      <li>Switches for reply length, view, tense, and inner thoughts.</li>
+      <li>Nothing before the chat changes, so nothing gets reread.</li>
       <li>Bans and samplers run in KoboldCpp, at no token cost.</li>
       <li>Thinking is off, so replies start right away.</li>
     </ul>
 
     <h3 class="sub" id="outrider-models">Pick your model</h3>
-    <p class="sub">Each row is what to select in SillyTavern for that model. The card sizes are estimates.</p>
+    <p class="sub">With Tack, Set up picks the preset and the templates for you. Without it, use the row's preset with your model's own instruct and context templates. The card sizes are estimates.</p>
     <div class="otable">
-      <table>
-        <thead><tr><th>Model</th><th>Card</th><th>System prompt</th><th>Sampler preset</th><th>Instruct template</th><th>Context template</th><th>Context</th></tr></thead>
+      <table class="slim">
+        <thead><tr><th>Model</th><th>Card</th><th>Preset</th></tr></thead>
         <tbody>
-          <tr><td>Gemma 4 31B</td><td>24 GB and up</td><td><b>Outrider Heavy</b></td><td>Outrider Heavy - Samplers</td><td>Gemma 4 WH *</td><td>Gemma 4</td><td>32K</td></tr>
-          <tr><td>Gemma 4 12B</td><td>12 to 16 GB</td><td><b>Outrider</b></td><td>Outrider - Samplers</td><td>Gemma 4 WH *</td><td>Gemma 4</td><td>16K</td></tr>
-          <tr><td>Gemma 4 E4B</td><td>6 to 8 GB</td><td><b>Outrider</b></td><td>Outrider - Samplers</td><td>Gemma 4</td><td>Gemma 4</td><td>16K</td></tr>
-          <tr><td>Mistral Small 3.2 24B</td><td>16 to 24 GB</td><td><b>Outrider</b></td><td>Outrider Mistral - Samplers</td><td>Mistral V7-Tekken</td><td>Mistral V7-Tekken</td><td>16K</td></tr>
-          <tr><td>Mistral Nemo 12B</td><td>8 to 12 GB</td><td><b>Outrider</b></td><td>Outrider Mistral - Samplers</td><td>Mistral V3-Tekken</td><td>Mistral V3-Tekken</td><td>16K</td></tr>
-          <tr><td>Llama 3.1 8B</td><td>6 to 8 GB</td><td><b>Outrider</b></td><td>Outrider - Samplers</td><td>Llama 3 Instruct</td><td>Llama 3 Instruct</td><td>16K</td></tr>
-          <tr><td>Qwen3.5-9B</td><td>8 to 12 GB</td><td><b>Outrider</b></td><td>Outrider - Samplers</td><td>ChatML WH Qwen *</td><td>ChatML</td><td>16K</td></tr>
-          <tr><td>Qwen3.8-27B</td><td>24 GB</td><td><b>Outrider</b></td><td>Outrider - Samplers</td><td>ChatML WH Qwen *</td><td>ChatML</td><td>16K</td></tr>
+          <tr><td>Gemma 4 31B</td><td>24 GB and up</td><td><b>Outrider Heavy</b></td></tr>
+          <tr><td>Gemma 4 26B-A4B</td><td>16 to 24 GB</td><td><b>Outrider Heavy</b></td></tr>
+          <tr><td>Gemma 4 12B</td><td>12 to 16 GB</td><td><b>Outrider</b></td></tr>
+          <tr><td>Gemma 4 E4B</td><td>6 to 8 GB</td><td><b>Outrider</b></td></tr>
+          <tr><td>Mistral Small 3.2 24B</td><td>16 to 24 GB</td><td><b>Outrider Mistral</b></td></tr>
+          <tr><td>Mistral Nemo 12B</td><td>8 to 12 GB</td><td><b>Outrider Mistral</b></td></tr>
+          <tr><td>Llama 3.1 8B</td><td>6 to 8 GB</td><td><b>Outrider</b></td></tr>
+          <tr><td>Qwen3.5-9B</td><td>8 to 12 GB</td><td><b>Outrider</b></td></tr>
+          <tr><td>Qwen3.8-27B</td><td>24 GB</td><td><b>Outrider</b></td></tr>
         </tbody>
       </table>
     </div>
-    <p class="sub" style="margin-top:10px">* Comes in the download's templates folder. The others ship with SillyTavern.</p>
 
-    <h3 class="sub" style="margin-bottom:14px">Setting it up</h3>
+    <h3 class="sub" style="margin-bottom:14px">Setting it up without Tack</h3>
     <ol class="steps">
-      <li><b>Start KoboldCpp</b> with your model's config from the <code>koboldcpp</code> folder: Load Config, then pick your model file. On a smaller card, lower the context there and in SillyTavern to match.</li>
-      <li><b>Connect SillyTavern</b> to KoboldCpp under Text Completion.</li>
-      <li><b>Open Advanced Formatting</b> (the A icon). Import the System Prompt file from the <code>sysprompt</code> folder, pick the Instruct and Context templates from your model's row, and turn Instruct Mode on.</li>
-      <li><b>Import the sampler preset</b> your row names, from <code>TextGen Settings</code>. When SillyTavern asks whether to allow its regex scripts, allow them: they turn the explicit wording on and off.</li>
+      <li><b>Text Completion:</b> open Advanced Formatting (the A icon), click <b>Master Import</b>, and pick the preset's Text Completion file. That brings in the system prompt and the samplers together. Pick your model's instruct and context templates.</li>
+      <li><b>Chat Completion:</b> import the preset's Chat Completion file in the Chat Completion presets panel.</li>
+      <li><b>Allow the regex scripts</b> when SillyTavern asks. They turn the explicit wording on and off and run the reply checks.</li>
+      <li><b>For the story switches,</b> open Extensions → Quick Reply, import the Story button file, and add the Outrider set to your global sets. A Story button appears above the chat box.</li>
     </ol>
 
-    <div class="note" style="margin-top:16px"><b>Built on stock models, not finetunes.</b> A finetune should work with its base model's row. There are no jailbreaks, so a stock model that refuses something will still refuse it. One tip: put lorebook entries after the character card, or the model rereads most of the prompt every turn.</div>
-    <details class="more">
-      <summary>Or one file at a time</summary>
-      <div class="ogroup">Outrider Heavy</div>
-      <div class="chips">
-          <a class="chip" href="outrider/files/Outrider-Heavy/Chat-Completion/Outrider-Heavy-CC.json" download="Outrider Heavy CC.json">Chat Completion / Outrider Heavy CC.json</a>
-          <a class="chip" href="outrider/files/Outrider-Heavy/koboldcpp/Gemma-4-31B.kcpps" download="Gemma 4 31B.kcpps">koboldcpp / Gemma 4 31B.kcpps</a>
-          <a class="chip" href="outrider/files/Outrider-Heavy/README.md" download="README.md">README.md</a>
-          <a class="chip" href="outrider/files/Outrider-Heavy/sysprompt/Outrider-Heavy-System-Prompt.json" download="Outrider Heavy - System Prompt.json">sysprompt / Outrider Heavy - System Prompt.json</a>
-          <a class="chip" href="outrider/files/Outrider-Heavy/templates/Gemma-4-WH.json" download="Gemma 4 WH.json">templates / Gemma 4 WH.json</a>
-          <a class="chip" href="outrider/files/Outrider-Heavy/TextGen-Settings/Outrider-Heavy-Samplers.json" download="Outrider Heavy - Samplers.json">TextGen Settings / Outrider Heavy - Samplers.json</a>
-      </div>
-      <div class="ogroup">Outrider</div>
-      <div class="chips">
-          <a class="chip" href="outrider/files/Outrider/koboldcpp/Gemma-4-12B.kcpps" download="Gemma 4 12B.kcpps">koboldcpp / Gemma 4 12B.kcpps</a>
-          <a class="chip" href="outrider/files/Outrider/koboldcpp/Gemma-4-E4B.kcpps" download="Gemma 4 E4B.kcpps">koboldcpp / Gemma 4 E4B.kcpps</a>
-          <a class="chip" href="outrider/files/Outrider/koboldcpp/Llama-3.1-8B.kcpps" download="Llama 3.1 8B.kcpps">koboldcpp / Llama 3.1 8B.kcpps</a>
-          <a class="chip" href="outrider/files/Outrider/koboldcpp/Mistral-Nemo-12B.kcpps" download="Mistral Nemo 12B.kcpps">koboldcpp / Mistral Nemo 12B.kcpps</a>
-          <a class="chip" href="outrider/files/Outrider/koboldcpp/Mistral-Small-3.2-24B.kcpps" download="Mistral Small 3.2 24B.kcpps">koboldcpp / Mistral Small 3.2 24B.kcpps</a>
-          <a class="chip" href="outrider/files/Outrider/koboldcpp/Qwen3.5-9B.kcpps" download="Qwen3.5-9B.kcpps">koboldcpp / Qwen3.5-9B.kcpps</a>
-          <a class="chip" href="outrider/files/Outrider/koboldcpp/Qwen3.8-27B.kcpps" download="Qwen3.8-27B.kcpps">koboldcpp / Qwen3.8-27B.kcpps</a>
-          <a class="chip" href="outrider/files/Outrider/README.md" download="README.md">README.md</a>
-          <a class="chip" href="outrider/files/Outrider/sysprompt/Outrider-System-Prompt.json" download="Outrider - System Prompt.json">sysprompt / Outrider - System Prompt.json</a>
-          <a class="chip" href="outrider/files/Outrider/templates/ChatML-WH-Qwen.json" download="ChatML WH Qwen.json">templates / ChatML WH Qwen.json</a>
-          <a class="chip" href="outrider/files/Outrider/templates/Gemma-4-WH.json" download="Gemma 4 WH.json">templates / Gemma 4 WH.json</a>
-          <a class="chip" href="outrider/files/Outrider/TextGen-Settings/Outrider-Mistral-Samplers.json" download="Outrider Mistral - Samplers.json">TextGen Settings / Outrider Mistral - Samplers.json</a>
-          <a class="chip" href="outrider/files/Outrider/TextGen-Settings/Outrider-Samplers.json" download="Outrider - Samplers.json">TextGen Settings / Outrider - Samplers.json</a>
-      </div>
-    </details>
+    <div class="note" style="margin-top:16px"><b>Coming from 1.0?</b> Tack's Setup offers <b>Update them</b>, which brings in the new version and keeps your toggles and sampler settings. Made with finetunes in mind. There are no jailbreaks, so a model that refuses something will still refuse it. One tip: put lorebook entries after the character card, or the model rereads most of the prompt every turn.</div>
   </div>
 </section>
 
@@ -757,13 +755,14 @@
 </footer>
 
 <script>
-  document.getElementById('copyurl').addEventListener('click', async function () {
-    const url = document.getElementById('repourl').textContent;
-    try { await navigator.clipboard.writeText(url); }
-    catch { const r = document.createRange(); r.selectNodeContents(document.getElementById('repourl')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  // every Copy button copies the address beside it (#copyurl is the Engine's, .copybtn names its code by data-copy)
+  document.querySelectorAll('#copyurl, .copybtn').forEach(btn => btn.addEventListener('click', async function () {
+    const code = document.getElementById(this.dataset.copy || 'repourl');
+    try { await navigator.clipboard.writeText(code.textContent); }
+    catch { const r = document.createRange(); r.selectNodeContents(code); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
     this.textContent = 'Copied';
     setTimeout(() => { this.textContent = 'Copy'; }, 1600);
-  });
+  }));
 </script>
 </body>
 </html>
