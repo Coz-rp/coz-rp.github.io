@@ -8,13 +8,13 @@
 <meta property="og:title" content="Cozplay v1 & Goonplay v1 · Coz RP">
 <meta property="og:description" content="Lean, cache-safe SillyTavern presets for Claude 5.x and Gemini 4, plus the Goonplay v1 explicit companion preset.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#ff86c0">
+<meta name="theme-color" content="#ff8cc6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
-<body>
+<body class="page-cozplay">
 <nav>
   <div class="wrap">
     <a class="brand" href="../">
@@ -33,8 +33,8 @@
     </div>
   </div>
 </nav>
-
-<section class="presets">
+<main>
+<section class="band-top">
   <div class="wrap">
     <div class="shead phead">
       <div class="copy">
@@ -45,67 +45,78 @@
       <div class="art"><img src="../img/presets-coz.webp" alt="" width="1285" height="1284"></div>
     </div>
 
-    <div class="grid">
-      <div class="pcard">
-        <span class="tag">XML · ~1,327t cold</span>
+    <div class="dl-split">
+      <div class="dl-item">
+        <span class="dl-meta">XML · ~1,327t cold</span>
         <h3>Cozplay · Claude v1</h3>
-        <p class="for">Claude Opus 5.6, Opus 5.5, Fable 5.2, Sonnet 5.5, Haiku 5.5, and Opus 4.6</p>
-        <p>Uses clean XML sections with plain rules that let awkward moments and disagreements sit until the story actually shifts them, plus an explicit vocabulary cue that only loads during intimate turns.</p>
-        <a class="btn primary pdl" href="Cozplay-Claude-v1.json" download="Cozplay · Claude v1.json">↓ Download Claude v1</a>
+        <div class="for">Claude Opus 5.6, Opus 5.5, Fable 5.2, Sonnet 5.5, Haiku 5.5, and Opus 4.6</div>
+        <p class="desc">Uses clean XML sections with plain rules that let awkward moments and disagreements sit until the story actually shifts them, plus an explicit vocabulary cue that only loads during intimate turns.</p>
+        <div class="actions">
+          <a class="btn pink-solid" href="Cozplay-Claude-v1.json" download="Cozplay · Claude v1.json">↓ Download Claude v1</a>
+        </div>
       </div>
-      <div class="pcard">
-        <span class="tag teal">Markdown · ~1,318t cold</span>
+      <div class="dl-item">
+        <span class="dl-meta teal">Markdown · ~1,318t cold</span>
         <h3>Cozplay · Gemini v1</h3>
-        <p class="for">Gemini 4 Carbon, Neon, Hydrogen, Helium, 3.1 Pro, and 3.8 Flash</p>
-        <p>Uses consistent Markdown ordered from top to bottom and relies on heat-gated prose samples instead of a standalone explicit-word list, which keeps Gemini 4 writing cleanly without unnecessary refusals.</p>
-        <a class="btn primary pdl" href="Cozplay-Gemini-v1.json" download="Cozplay · Gemini v1.json">↓ Download Gemini v1</a>
+        <div class="for">Gemini 4 Carbon, Neon, Hydrogen, Helium, 3.1 Pro, and 3.8 Flash</div>
+        <p class="desc">Uses consistent Markdown ordered from top to bottom and relies on heat-gated prose samples instead of a standalone explicit-word list, which keeps Gemini 4 writing cleanly without unnecessary refusals.</p>
+        <div class="actions">
+          <a class="btn pink-solid" href="Cozplay-Gemini-v1.json" download="Cozplay · Gemini v1.json">↓ Download Gemini v1</a>
+        </div>
       </div>
     </div>
 
-    <div class="chips">
-      <a class="chip" href="Cozplay-Claude-v1-Portable.json" download="Cozplay · Claude v1 (Portable).json">↓ Claude v1 Portable (Tavo)</a>
-      <a class="chip" href="Cozplay-Gemini-v1-Portable.json" download="Cozplay · Gemini v1 (Portable).json">↓ Gemini v1 Portable (Tavo)</a>
-      <a class="chip" href="Cozplay-Claude-Chub.txt" download="Cozplay · Claude (Chub Copy-Paste).txt">↓ Claude Chub Copy-Paste</a>
-      <a class="chip" href="Cozplay-Gemini-Chub.txt" download="Cozplay · Gemini (Chub Copy-Paste).txt">↓ Gemini Chub Copy-Paste</a>
-      <a class="chip" href="Cozplay-Regex-Pack.json" download="Cozplay Regex Pack.json">↓ Standalone Regex Pack (10 scripts)</a>
+    <div class="link-strip">
+      <span class="strip-label">Also included</span>
+      <a href="Cozplay-Claude-v1-Portable.json" download="Cozplay · Claude v1 (Portable).json">Claude Portable (Tavo)</a>
+      <a href="Cozplay-Gemini-v1-Portable.json" download="Cozplay · Gemini v1 (Portable).json">Gemini Portable (Tavo)</a>
+      <a href="Cozplay-Claude-Chub.txt" download="Cozplay · Claude (Chub Copy-Paste).txt">Claude Chub (.txt)</a>
+      <a href="Cozplay-Gemini-Chub.txt" download="Cozplay · Gemini (Chub Copy-Paste).txt">Gemini Chub (.txt)</a>
+      <a href="Cozplay-Regex-Pack.json" download="Cozplay Regex Pack.json">Regex Pack (10 scripts)</a>
     </div>
 
     <h3 class="sub">What is inside</h3>
-    <div class="grid3">
-      <div class="feat">
+    <div class="spec-grid">
+      <div class="spec-item">
+        <span class="num">01</span>
         <h3>Five Play Modes</h3>
         <p>Pick between Living World (default), Slow-Burn, Co-Writer, Ensemble, and Momentum depending on whether you want to play your character directly, expand short cues into full beats, or watch the cast play off each other.</p>
       </div>
-      <div class="feat">
+      <div class="spec-item">
+        <span class="num">02</span>
         <h3>Five Voices</h3>
         <p>Natural (default), Novella, VN, Sadpanda, and Lightnovel each carry a cold sample up top and a matching hot sample that only injects at depth 0 once one of your recent messages turns intimate.</p>
       </div>
-      <div class="feat">
+      <div class="spec-item">
+        <span class="num">03</span>
         <h3>Optional Extras</h3>
         <p>Turn on Scene Tracker for a hidden end-of-reply note tracking where everyone is and what they are wearing, or turn on Unpredictable Cast for an occasional nudge toward grounded character turns.</p>
       </div>
-      <div class="feat">
+      <div class="spec-item">
+        <span class="num">04</span>
         <h3>POV, Tense, Format, and Length</h3>
         <p>Thirteen optional depth-0 switches let you override POV (Third-Limited, Second, First, or Hybrid), tense, formatting (including VN corner brackets), and length (Short, Long, or Chapter) without touching the cached top prefix.</p>
       </div>
-      <div class="feat">
+      <div class="spec-item">
+        <span class="num">05</span>
         <h3>Way-Forward Swipes</h3>
         <p>When you swipe past a hedged reply or early fade-to-black, Cozplay tells the model what opened the rejected try and asks it to stay inside the story and take the beat somewhere new.</p>
       </div>
-      <div class="feat">
+      <div class="spec-item">
+        <span class="num">06</span>
         <h3>10 Light Regex Scripts</h3>
         <p>A pair of scripts gate the heat loader, three handle zero-token-when-clean checks for fake interruptions and repeat clichés, two track swipes and stalls, two hide the optional tracker even mid-stream, and one cleans leaked XML tags.</p>
       </div>
     </div>
 
     <h3 class="sub">Getting started</h3>
-    <ol class="steps">
-      <li><b>Import the preset.</b> Open AI Response Configuration in SillyTavern or Wyrd, choose Import Preset, and select the Claude v1 or Gemini v1 file.</li>
-      <li><b>Allow the regex scripts.</b> When prompted, approve the 10 bundled scripts (or import the standalone pack under Extensions → Regex if your client skips them).</li>
-      <li><b>Check your response limit and router settings.</b> Keep Max Response Tokens at <b>16384</b> on Gemini 4 and Fable 5.2 because thinking tokens share that cap. On Claude over OpenRouter or other third-party routers, set Prompt Post-Processing to <b>Semi-strict (no tools)</b>.</li>
-      <li><b>Send a message.</b> Living World and Natural are already switched on out of the box, and the README block inside the preset stays off so it uses zero tokens.</li>
+    <ol class="num-steps">
+      <li data-step="01"><div><b>Import the preset.</b> Open AI Response Configuration in SillyTavern or Wyrd, choose Import Preset, and select the Claude v1 or Gemini v1 file.</div></li>
+      <li data-step="02"><div><b>Allow the regex scripts.</b> When prompted, approve the 10 bundled scripts, or import the standalone pack under Extensions → Regex if your client skips them.</div></li>
+      <li data-step="03"><div><b>Check your response limit and router settings.</b> Keep Max Response Tokens at <b>16384</b> on Gemini 4 and Fable 5.2 because thinking tokens share that cap. On Claude over OpenRouter or other third-party routers, set Prompt Post-Processing to <b>Semi-strict (no tools)</b>.</div></li>
+      <li data-step="04"><div><b>Send a message.</b> Living World and Natural are already switched on out of the box, and the README block inside the preset stays off so it uses zero tokens.</div></li>
     </ol>
-    <div class="note"><b>Updating tip:</b> After replacing a preset JSON file on disk, switch to a different preset and back in the dropdown rather than clicking Update Preset. Every Cozplay build is generated from a strict non-connection allowlist, so importing one never touches your API key, URL, or model selection.</div>
+    <div class="aside"><b>Updating tip:</b> After replacing a preset JSON file on disk, switch to a different preset and back in the dropdown rather than clicking Update Preset. Every Cozplay build is generated from a strict non-connection allowlist, so importing one never touches your API key, URL, or model selection.</div>
   </div>
 </section>
 
@@ -113,28 +124,27 @@
   <div class="wrap">
     <div class="eyebrow">18+ Explicit Companion · v1</div>
     <h2>Goonplay v1</h2>
-    <p class="lede">Goonplay v1 is a single unified preset for Claude 5.x and Gemini 4 with no toggles, no tracker, and no bullet-point rules. Everything is written as raw lowercase prose aimed at shameless localized doujinshi and hentai roleplay, with everything switched on out of the box.</p>
-    <div class="grid">
-      <div class="pcard">
-        <span class="tag">~1,323t cold · ~1,786t hot</span>
-        <h3>Goonplay v1</h3>
-        <p>Includes a sleazy cold sample, a heat-gated explicit sample with ~, ♪, !?, and sparing ~♡ / ~♥ marks, a 50/50 depth-0 curveball spinner with zero fake interruptions, way-forward swipe recovery, and 7 zero-lookbehind regex scripts.</p>
-        <div class="cta" style="justify-content:flex-start;margin-top:0">
+    <p class="lede">A single unified preset for Claude 5.x and Gemini 4 with no toggles, no tracker, and no bullet-point rules. Written as raw lowercase prose aimed at localized doujinshi and hentai roleplay, with everything switched on out of the box.</p>
+    <div class="goonplay-grid">
+      <div>
+        <p>Includes a sleazy cold sample, a heat-gated explicit sample with ~, ♪, !?, and sparing ~♡ / ~♥ marks, a 50/50 depth-0 curveball spinner with zero fake interruptions, way-forward swipe recovery, and 7 zero-lookbehind regex scripts (~1,323t cold and ~1,786t hot).</p>
+        <div class="cta" style="justify-content:flex-start;margin-top:24px">
           <a class="btn primary" href="../goonplay/Goonplay-v1.json" download="Goonplay v1.json">↓ Download Goonplay v1</a>
           <a class="btn ghost" href="../goonplay/Goonplay-Regex-Pack.json" download="Goonplay Regex Pack.json">↓ Regex Pack (7)</a>
         </div>
       </div>
-      <div class="feat" style="display:flex;flex-direction:column;justify-content:center">
+      <div class="goonplay-settings">
         <h3>Recommended settings</h3>
         <p>Leave temperature at 1, top P at 1, and penalties at 0. Set Max Response Tokens to 16384 for Fable 5.2, Gemini 4 Carbon, and Neon, and keep Prompt Post-Processing on Semi-strict (no tools) when using Claude over OpenRouter.</p>
       </div>
     </div>
   </div>
 </section>
+</main>
 <footer>
   <div class="wrap">
-    <div class="badge18">18+ · Mature content</div>
     <div>Made by Coz · Hosted on GitHub Pages · <a href="https://github.com/Coz-rp" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="badge18">18+ · Mature content</div>
   </div>
 </footer>
 <script src="../assets/site.js"></script>

@@ -11,10 +11,10 @@
 <meta name="theme-color" content="#6fd898">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
-<body>
+<body class="page-outrider">
 <nav>
   <div class="wrap">
     <a class="brand" href="../">
@@ -33,8 +33,8 @@
     </div>
   </div>
 </nav>
-
-<section class="outrider">
+<main>
+<section class="band-top">
   <div class="wrap">
     <div class="shead ohead">
       <div class="copy">
@@ -45,42 +45,43 @@
       <div class="art"><img src="../img/outrider-coz.webp" alt="" width="864" height="1344"></div>
     </div>
 
-    <div class="grid">
-      <div class="pcard">
-        <span class="tag">About 930 tokens</span>
+    <div class="dl-split">
+      <div class="dl-item">
+        <span class="dl-meta coral">About 930 tokens</span>
         <h3>Outrider</h3>
-        <p class="for">For small and mid-size models, <a href="#outrider-models">listed below</a></p>
-        <p>A concise set of plain rules that small and mid-size models can follow reliably. Outrider Mistral uses the same rules at Mistral's preferred temperature for Mistral models and their finetunes.</p>
-        <div class="pdls">
-          <a class="btn primary" href="v2/Outrider-Text-Completion.json" download="Outrider (Text Completion).json">↓ Text Completion</a>
-          <a class="btn ghost" href="v2/Outrider-Chat-Completion.json" download="Outrider (Chat Completion).json">↓ Chat Completion</a>
+        <div class="for">For small and mid-size models, <a href="#outrider-models">listed below</a></div>
+        <p class="desc">A concise set of plain rules that small and mid-size models can follow reliably. Outrider Mistral uses the same rules at Mistral's preferred temperature for Mistral models and their finetunes.</p>
+        <div class="actions">
+          <a class="btn green-solid" href="v2/Outrider-Text-Completion.json" download="Outrider (Text Completion).json">↓ Text Completion</a>
+          <a class="btn out" href="v2/Outrider-Chat-Completion.json" download="Outrider (Chat Completion).json">↓ Chat Completion</a>
         </div>
       </div>
-      <div class="pcard">
-        <span class="tag">About 4,000 tokens</span>
+      <div class="dl-item">
+        <span class="dl-meta green">About 4,000 tokens</span>
         <h3>Outrider Heavy</h3>
-        <p class="for">For large models, <a href="#outrider-models">listed below</a></p>
-        <p>The fuller rule set in a compressed format for larger local models at 16K context or higher, and it also holds up well on cheaper cloud models like DeepSeek.</p>
-        <div class="pdls">
-          <a class="btn primary" href="v2/Outrider-Heavy-Text-Completion.json" download="Outrider Heavy (Text Completion).json">↓ Text Completion</a>
-          <a class="btn ghost" href="v2/Outrider-Heavy-Chat-Completion.json" download="Outrider Heavy (Chat Completion).json">↓ Chat Completion</a>
+        <div class="for">For large models, <a href="#outrider-models">listed below</a></div>
+        <p class="desc">The fuller rule set in a compressed format for larger local models at 16K context or higher, and it also holds up well on cheaper cloud models like DeepSeek.</p>
+        <div class="actions">
+          <a class="btn green-solid" href="v2/Outrider-Heavy-Text-Completion.json" download="Outrider Heavy (Text Completion).json">↓ Text Completion</a>
+          <a class="btn out" href="v2/Outrider-Heavy-Chat-Completion.json" download="Outrider Heavy (Chat Completion).json">↓ Chat Completion</a>
         </div>
       </div>
     </div>
 
-    <div class="chips odl">
-      <a class="chip" href="v2/Outrider-Mistral-Text-Completion.json" download="Outrider Mistral (Text Completion).json">↓ Outrider Mistral (Text Completion)</a>
-      <a class="chip" href="Outrider-v2.zip" download="Outrider v2.zip">↓ Everything in one zip</a>
-      <a class="chip" href="v2/Outrider-Story-Switches-Quick-Reply.json" download="Outrider story switches (Quick Reply).json">↓ Story button (Quick Reply)</a>
-      <a class="chip" href="v2/README.md" download="README.md">↓ README</a>
+    <div class="link-strip">
+      <span class="strip-label">Extras</span>
+      <a href="v2/Outrider-Mistral-Text-Completion.json" download="Outrider Mistral (Text Completion).json">Outrider Mistral (TC)</a>
+      <a href="Outrider-v2.zip" download="Outrider v2.zip">Everything in one zip</a>
+      <a href="v2/Outrider-Story-Switches-Quick-Reply.json" download="Outrider story switches (Quick Reply).json">Story button (Quick Reply)</a>
+      <a href="v2/README.md" download="README.md">README</a>
     </div>
 
     <h3 class="sub" id="tack">Tack v1, the companion extension</h3>
     <p class="sub">Tack configures Text Completion for your loaded model in one click, picks matching templates and context sizes, puts the story switches on buttons, and helps keep long chats responsive. It works alongside any preset, and Outrider works fine without it.</p>
-    <div class="install">
-      <div class="step">In SillyTavern, open <b>Extensions</b> → <b>Install extension</b>, and paste:</div>
-      <div class="urlrow"><code id="tackurl">https://github.com/Coz-rp/SillyTavern-Tack</code><button type="button" class="copybtn" data-copy="tackurl">Copy</button></div>
-      <div class="after">Connect to your model, open the Tack drawer, and click <b>Set up</b>. If you prefer your own preset, click <b>Keep my preset</b> instead. <a href="https://github.com/Coz-rp/SillyTavern-Tack" target="_blank" rel="noopener" style="color:var(--green)">Source and README on GitHub ↗</a></div>
+    <div class="install-wrap">
+      <div class="install-label">In SillyTavern, open <b>Extensions</b> → <b>Install extension</b>, and paste:</div>
+      <div class="install-bar"><code id="tackurl">https://github.com/Coz-rp/SillyTavern-Tack</code><button type="button" class="copybtn" data-copy="tackurl">Copy</button></div>
+      <div class="install-after">Connect to your model, open the Tack drawer, and click <b>Set up</b>. If you prefer your own preset, click <b>Keep my preset</b> instead. <a href="https://github.com/Coz-rp/SillyTavern-Tack" target="_blank" rel="noopener">Source on GitHub ↗</a></div>
     </div>
 
     <ul class="oticks">
@@ -96,8 +97,8 @@
 
     <h3 class="sub" id="outrider-models">Pick your model</h3>
     <p class="sub">With Tack, Set up selects the preset and templates for you. Without Tack, import the preset from the matching row along with that model's instruct and context templates. Card sizes below are rough estimates.</p>
-    <div class="otable">
-      <table>
+    <div class="table-wrap">
+      <table class="clean-table">
         <thead><tr><th>Model</th><th>Card</th><th>Preset</th></tr></thead>
         <tbody>
           <tr><td>Gemma 4 31B</td><td>24 GB and up</td><td><b>Outrider Heavy</b></td></tr>
@@ -113,21 +114,22 @@
       </table>
     </div>
 
-    <h3 class="sub" style="margin-bottom:14px">Setting it up without Tack</h3>
-    <ol class="steps">
-      <li><b>Text Completion:</b> open Advanced Formatting (the A icon), click <b>Master Import</b>, and pick the Text Completion JSON to load the system prompt and samplers together, then choose your model's instruct and context templates.</li>
-      <li><b>Chat Completion:</b> import the Chat Completion JSON inside the Chat Completion presets panel.</li>
-      <li><b>Allow the regex scripts</b> when SillyTavern asks, since they control the explicit-scene switch and reply checks.</li>
-      <li><b>Add the Story button</b> by importing the Quick Reply file under Extensions → Quick Reply and adding the Outrider set to your global sets.</li>
+    <h3 class="sub">Setting it up without Tack</h3>
+    <ol class="num-steps">
+      <li data-step="01"><div><b>Text Completion:</b> open Advanced Formatting (the A icon), click <b>Master Import</b>, and pick the Text Completion JSON to load the system prompt and samplers together, then choose your model's instruct and context templates.</div></li>
+      <li data-step="02"><div><b>Chat Completion:</b> import the Chat Completion JSON inside the Chat Completion presets panel.</div></li>
+      <li data-step="03"><div><b>Allow the regex scripts</b> when SillyTavern asks, since they control the explicit-scene switch and reply checks.</div></li>
+      <li data-step="04"><div><b>Add the Story button</b> by importing the Quick Reply file under Extensions → Quick Reply and adding the Outrider set to your global sets.</div></li>
     </ol>
 
-    <div class="note"><b>Coming from v1?</b> Tack's Setup detects older Outrider copies and offers <b>Update them</b>, keeping your toggles and sampler settings intact. There are no jailbreaks in Outrider, so use finetunes if a model refuses content. Put lorebook entries after the character card so your backend avoids rereading most of the prompt every turn.</div>
+    <div class="aside"><b>Coming from v1?</b> Tack's Setup detects older Outrider copies and offers <b>Update them</b>, keeping your toggles and sampler settings intact. There are no jailbreaks in Outrider, so use finetunes if a model refuses content. Put lorebook entries after the character card so your backend avoids rereading most of the prompt every turn.</div>
   </div>
 </section>
+</main>
 <footer>
   <div class="wrap">
-    <div class="badge18">18+ · Mature content</div>
     <div>Made by Coz · Hosted on GitHub Pages · <a href="https://github.com/Coz-rp" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="badge18">18+ · Mature content</div>
   </div>
 </footer>
 <script src="../assets/site.js"></script>

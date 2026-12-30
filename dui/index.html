@@ -8,13 +8,13 @@
 <meta property="og:title" content="DUI v5 · Coz RP">
 <meta property="og:description" content="Drafting Under the Influence: a standalone SillyTavern extension that steers models away from repeated habits and fixes flagged lines.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#5fe0d2">
+<meta name="theme-color" content="#63e6d8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
-<body>
+<body class="page-dui">
 <nav>
   <div class="wrap">
     <a class="brand" href="../">
@@ -33,57 +33,65 @@
     </div>
   </div>
 </nav>
-
-<section class="dui">
+<main>
+<section class="band-top">
   <div class="wrap">
-    <div class="shead dhead" style="grid-template-columns:1fr">
-      <div class="copy" style="padding-bottom:0">
+    <div class="shead no-art dhead">
+      <div class="copy">
         <div class="eyebrow">Prose Extension · v5</div>
         <h1 class="slock"><span class="name">Drafting Under the Influence</span><span class="word"><b>DUI v5</b></span></h1>
         <p class="lede">DUI replaces WH Editor as a standalone SillyTavern extension focused strictly on prose quality and model habits. It steers upcoming replies away from patterns your model keeps repeating, checks finished replies against an editable plain-text style sheet, and rewrites only the lines you choose to fix.</p>
       </div>
     </div>
 
-    <div class="install">
-      <div class="step">In SillyTavern, open <b>Extensions</b> → <b>Install extension</b>, and paste:</div>
-      <div class="urlrow"><code id="duiurl">https://github.com/Coz-rp/SillyTavern-DUI</code><button type="button" class="copybtn" data-copy="duiurl">Copy</button></div>
-      <div class="after">Then open Extensions → DUI and pick a connection profile under <b>Model</b>. If you previously installed <a href="../archive/#editor" style="color:var(--teal);font-weight:600">WH Editor v3</a>, your settings, slop list, and report carry over automatically the first time DUI loads.</div>
+    <div class="install-wrap">
+      <div class="install-label">In SillyTavern, open <b>Extensions</b> → <b>Install extension</b>, and paste:</div>
+      <div class="install-bar"><code id="duiurl">https://github.com/Coz-rp/SillyTavern-DUI</code><button type="button" class="copybtn" data-copy="duiurl">Copy</button></div>
+      <div class="install-after">Then open Extensions → DUI and pick a connection profile under <b>Model</b>. If you previously installed <a href="../archive/#editor">WH Editor v3</a>, your settings, slop list, and report carry over automatically the first time DUI loads.</div>
     </div>
 
-    <div class="grid3">
-      <div class="feat">
+    <h3 class="sub">How it works</h3>
+    <div class="spec-grid">
+      <div class="spec-item">
+        <span class="num">01</span>
         <h3>Before-reply steering</h3>
         <p>Before each turn, DUI checks what the reviewer caught in your last four replies. If the same rule broke twice, it adds a brief note right before your latest message so the model avoids repeating the habit on the next try.</p>
       </div>
-      <div class="feat">
+      <div class="spec-item">
+        <span class="num">02</span>
         <h3>Editable style sheet</h3>
         <p>Rules are written in plain English across seven built-in packs (stock phrases, constructions, rhythm, dialogue, repetition, roleplay manners, and optional explicit wording). Add your own rules, test one on the last reply, or share packs as files.</p>
       </div>
-      <div class="feat">
+      <div class="spec-item">
+        <span class="num">03</span>
         <h3>Reviewer and verified fixes</h3>
         <p>A reviewer model marks lines without touching the text until you tap Fix or enable auto-fixing for a rule. A second verifier model compares both versions blind to make sure no facts or spoken lines were lost before saving a rewrite.</p>
       </div>
-      <div class="feat">
+      <div class="spec-item">
+        <span class="num">04</span>
         <h3>Out-of-the-way interface</h3>
         <p>Replies read cleanly with only a subtle pen counter next to the speaker name. Tap it to open a drawer under the message with underlines, Undo this, Keep, and Not in this chat controls, or enable Polish blur mode to wait for fixes before reading.</p>
       </div>
-      <div class="feat">
+      <div class="spec-item">
+        <span class="num">05</span>
         <h3>Zero-model quick fixes</h3>
         <p>Three optional switches run locally with no API call: trimming closing "What do you do?" narration, converting excess em dashes after the first dash sentence, and changing "come" to "cum" inside clearly sexual paragraphs.</p>
       </div>
-      <div class="feat">
+      <div class="spec-item">
+        <span class="num">06</span>
         <h3>Voice report and learning</h3>
         <p>Scan recent chats in your browser to see recurring 4-gram phrases, rising habits, and per-rule undo rates. Rules you keep undoing automatically demote themselves to marks, and phrases you cut by hand can be added to your slop list.</p>
       </div>
     </div>
 
-    <div class="note"><b>Pick a cheap side model.</b> Give DUI its own connection profile at low reasoning effort instead of your main roleplay model. In testing, GPT-6 Luna caught the most marks for about $0.03 per 100 replies, while Gemini 3.8 Flash returned fewer false alarms for about $0.35 per 100 replies. Clean replies with nothing flagged are never sent anywhere, and there is no telemetry.</div>
+    <div class="aside"><b>Pick a cheap side model.</b> Give DUI its own connection profile at low reasoning effort instead of your main roleplay model. In testing, GPT-6 Luna caught the most marks for about $0.03 per 100 replies, while Gemini 3.8 Flash returned fewer false alarms for about $0.35 per 100 replies. Clean replies with nothing flagged are never sent anywhere, and there is no telemetry.</div>
   </div>
 </section>
+</main>
 <footer>
   <div class="wrap">
-    <div class="badge18">18+ · Mature content</div>
     <div>Made by Coz · Hosted on GitHub Pages · <a href="https://github.com/Coz-rp" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="badge18">18+ · Mature content</div>
   </div>
 </footer>
 <script src="../assets/site.js"></script>
