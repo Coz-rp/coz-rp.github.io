@@ -395,6 +395,11 @@ table.clean-table td b{color:var(--green);font-weight:600}
 
 /* Archive hairline download rows (replaces boxed card grids!) */
 .archive-group{margin-top:52px;padding-top:36px;border-top:1px solid var(--line)}
+.archive-group .shead.phead{grid-template-columns:minmax(0,1fr) 240px;margin-bottom:20px;padding-bottom:0;border-bottom:none}
+.archive-group .shead.phead .copy{padding-bottom:0}
+.archive-group .shead.phead .sub{margin-bottom:0}
+.archive-group .shead.phead .art img{opacity:.88}
+@media(max-width:860px){.archive-group .shead.phead{grid-template-columns:1fr}}
 .dl-rows{margin-top:18px;border-top:1px solid var(--line)}
 .dl-row{
   display:flex;align-items:center;justify-content:space-between;gap:20px;
