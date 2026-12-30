@@ -342,17 +342,22 @@ section .lede b{color:var(--ink);font-weight:600}
   .dl-item + .dl-item{padding:28px 0 0;border-left:none;border-top:1px solid var(--line-soft)}
 }
 
-/* subtle inline download link strip (replaces noisy chip boxes) */
-.link-strip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:28px;font-size:.88rem;color:var(--mut)}
-.link-strip .strip-label{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+/* sleek thin pill strip (Also included / Extras / Jump to) */
+.link-strip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:28px;font-size:.86rem;color:var(--mut)}
+.link-strip .strip-label{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-right:4px}
 .link-strip a{
-  color:var(--ink);font-weight:500;padding-bottom:2px;
-  border-bottom:1px solid rgba(255,255,255,.22);
-  transition:border-color .16s,color .16s;
+  display:inline-flex;align-items:center;gap:6px;
+  padding:5px 13px;border-radius:999px;
+  font-size:.83rem;font-weight:500;line-height:1.25;
+  color:var(--ink);
+  background:rgba(255,255,255,.024);
+  border:1px solid rgba(255,255,255,.14);
+  transition:border-color .18s var(--ease),background .18s var(--ease),color .18s var(--ease),transform .18s var(--ease);
 }
-.page-cozplay .link-strip a:hover{color:var(--pink);border-color:var(--pink)}
-.page-outrider .link-strip a:hover{color:var(--green);border-color:var(--green)}
-.page-archive .link-strip a:hover{color:#dec4f2;border-color:#d4b8ec}
+.link-strip a:hover{transform:translateY(-1px)}
+.page-cozplay .link-strip a:hover{color:#ffd0e7;border-color:rgba(var(--pk-rgb),.55);background:rgba(var(--pk-rgb),.09)}
+.page-outrider .link-strip a:hover{color:#ccf8da;border-color:rgba(var(--gr-rgb),.52);background:rgba(var(--gr-rgb),.09)}
+.page-archive .link-strip a:hover{color:#f2e5fb;border-color:rgba(212,184,236,.58);background:rgba(212,184,236,.10)}
 
 /* open spec grid (clean typographic grid with no floating top rules) */
 .spec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 44px;margin-top:24px}
