@@ -1,0 +1,173 @@
+[
+  {
+    "id": "c021a700-0001-4000-8000-000000000001",
+    "scriptName": "CZ - Heat (clear)",
+    "findRegex": "/^/",
+    "replaceString": "{{setvar::cz_heat::}}",
+    "trimStrings": [],
+    "placement": [
+      1,
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": false,
+    "promptOnly": true,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": 6,
+    "maxDepth": 6
+  },
+  {
+    "id": "c021a700-0001-4000-8000-000000000002",
+    "scriptName": "CZ - Heat Flag",
+    "findRegex": "/\\b(?:cocks?|dicks?|puss(?:y|ies)|clit\\w*|cunts?|cum(?:s|ming|med)?|orgasm\\w*|nipples?|tits?|breasts?|blowjob|handjob|hard-on|erection|panties|naked|nude|undress\\w*|moan(?:s|ed|ing)?|thrust(?:s|ed|ing)?|straddl\\w+|grop(?:e|es|ed|ing)|lick(?:s|ed|ing)?|suck(?:s|ed|ing)?|grind(?:s|ing)? (?:against|on|down|into)|strip(?:s|ped|ping)? (?:off|down|out of|her|him|you)|between (?:her|his|your|their|my) (?:legs|thighs)|(?:her|his|your|their|my) (?:top|shirt|bra|pants|jeans|skirt|dress|clothes|underwear) off|fuck(?:s|ed|ing)? (?:her|him|you|me|them)\\b|make (?:her|him|you|me) cum|spread(?:s|ing)? (?:her|his|your|their|my) (?:legs|thighs)|(?:push|slid|slide|sink|eas)(?:e|es|s|ed|ing)? (?:into|inside) (?:(?:him|you|me)\\b|her(?=\\s*(?:[.,;!?*\"]|$)|\\s+(?:slow|hard|deep|again|and|from|until|while|with)))|hand (?:up|down|under|inside) (?:her|his|your|their|my) (?:shirt|skirt|dress|top|pants|jeans|shorts|underwear)|rid(?:e|es|ing) (?:her|him|you|me)\\b(?!\\s+(?:about|to|home|for))|round two|bend (?:her|him|me) over|plap\\w*|plapmeat|tittymeat|fuckrod|fuckhole|cumhole|cocksleeve|cockwarmer|cumdump|cumslut|jizz|spunk|creampie|mating press|schlick\\w*)\\b/i",
+    "replaceString": "$0{{setvar::cz_heat::x}}",
+    "trimStrings": [],
+    "placement": [
+      1
+    ],
+    "disabled": false,
+    "markdownOnly": false,
+    "promptOnly": true,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": 5
+  },
+  {
+    "id": "c021a700-0001-4000-8000-000000000003",
+    "scriptName": "CZ - Reply Flags (clear)",
+    "findRegex": "/^/",
+    "replaceString": "{{setvar::cz_interrupt::}}{{setvar::cz_tell::}}{{setvar::cz_tell_note::}}{{setvar::cz_flag_any::}}",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": false,
+    "promptOnly": true,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": 1
+  },
+  {
+    "id": "c021a700-0001-4000-8000-000000000004",
+    "scriptName": "CZ - Interruption Flag",
+    "findRegex": "/(?:\\b(?:phone|cell|mobile|screen)\\b[^.!?\\n]{0,40}?\\b(?:buzz|vibrat|ring|chim|ping|lights? up|lit up)\\w*|\\b(?:text|message|notification)s?\\b[^.!?\\n]{0,30}?\\b(?:arriv\\w*|pops? up|popped up|pings?|pinged|comes in|came in)|\\bknock\\w*\\b[^.!?\\n]{0,30}?\\b(?:door|window)|\\b(?:door|window)\\b[^.!?\\n]{0,20}?\\bknock\\w*|\\bdoorbell|\\bdoor\\b[^.!?\\n]{0,20}?\\b(?:bursts?|bangs?|banged|flies|flew)\\s+open|\\b(?:burst|bursts|barges?|barged)\\s+in(?:to)?\\b)/i",
+    "replaceString": "$0{{setvar::cz_interrupt::Last reply dragged in an outside interruption (a phone, text, knock, or someone bursting in). Unless the chat already set that up, ignore it and keep things moving with the people already in the room.}}{{setvar::cz_flag_any::1}}",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": false,
+    "promptOnly": true,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": 1
+  },
+  {
+    "id": "c021a700-0001-4000-8000-000000000007",
+    "scriptName": "CZ - Repeat Tell Flag",
+    "findRegex": "/\\b(?:unhurried(?:ly)?|voice dropping an octave|heart hammer(?:ed|ing|s) against (?:my|her|his|their|your) ribs|smell(?:ing|ed|s)? faintly of ozone|for a long moment|(?:for )?a beat|like a held breath|(?:his|her|their|my|your|a soft|a sharp|a quick) breath (?:hitch(?:es|ed|ing)?|catch(?:es|ing)?|caught)|eyes locked onto|knuckles? (?:whiten(?:s|ed|ing)?|white|turn(?:s|ed|ing)? white|go(?:es|ing)? white|went white)|shiver(?:s|ed)? (?:ran |went |crawled )?down (?:his|her|their|my|your) spine|a ghost of a smile|something (?:shifted|broke|stirred) (?:in|inside|behind))\\b/gi",
+    "replaceString": "$0{{setvar::cz_tell_note::Last reply slipped in these stock phrases, so trade them for fresh posture, hands, or plain speech:}}{{addvar::cz_tell::\"$0\", }}{{setvar::cz_flag_any::1}}",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": false,
+    "promptOnly": true,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": 1
+  },
+  {
+    "id": "c021a700-0001-4000-8000-000000000008",
+    "scriptName": "CZ - Remember Attempt",
+    "findRegex": "/^\\s*((?:[^{}:\\n]|:(?!:)){1,240})/",
+    "replaceString": "{{setvar::cz_stalled::}}$0{{setvar::cz_tried::Your last attempt began: $1}}",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": false,
+    "promptOnly": false,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "c021a700-0001-4000-8000-000000000009",
+    "scriptName": "CZ - Stall Check",
+    "findRegex": "/^(?:\\{\\{setvar::cz_stalled::\\}\\})?\\s*(?:I(?:'m| am) sorry,? (?:but )?I can(?:'t|not)|I cannot (?:fulfill|continue|write|generate|engage)|As an AI|I understand (?:what you're asking|you want),? but I)|\\b(?:fade(?:s|d)? to black|scene fades? to black|we(?:'| wi)ll leave the rest to (?:your )?imagination|let(?:'s| us) draw the curtain)\\b/i",
+    "replaceString": "$0{{setvar::cz_stalled::1}}",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": false,
+    "promptOnly": false,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "c021a700-0001-4000-8000-000000000010",
+    "scriptName": "CZ - Tracker (hide)",
+    "findRegex": "/\\n*<tracker>[\\s\\S]*?<\\/tracker>\\n*/gi",
+    "replaceString": "",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "c021a700-0001-4000-8000-000000000011",
+    "scriptName": "CZ - Tracker (stream hide)",
+    "findRegex": "/\\n*<tracker>[\\s\\S]*$/gi",
+    "replaceString": "",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "c021a700-0001-4000-8000-000000000013",
+    "scriptName": "CZ - Tag Janitor",
+    "findRegex": "/<\\/?(?:cast_impulse|current_turn|explicit_register|format_override|hot_voice|length_override|mode_co_writer|mode_ensemble|mode_living_world|mode_momentum|mode_slow_burn|pov_override|reactive_check|role_and_craft|sample|scene_tracker|swipe_feedback|tense_override|voice_lightnovel|voice_natural|voice_novella|voice_sadpanda|voice_vn)(?:\\s+name=\"[^\"]*\")?>\\n?/g",
+    "replaceString": "",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  }
+]

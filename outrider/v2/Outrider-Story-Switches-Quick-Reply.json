@@ -1,0 +1,31 @@
+{
+    "version": 2,
+    "name": "Outrider",
+    "disableSend": false,
+    "placeBeforeInput": false,
+    "injectInput": false,
+    "color": "transparent",
+    "onlyBorderColor": false,
+    "idIndex": 1,
+    "qrList": [
+        {
+            "id": 1,
+            "icon": "fa-sliders",
+            "showLabel": true,
+            "label": "Story",
+            "title": "Outrider story switches",
+            "message": "/buttons labels=[\"Replies\", \"View\", \"Thoughts\", \"Narration\", \"Tagged lines\", \"Defaults\"] <b>Outrider story switches</b><br>Replies: {{if $outrider_short}}Short{{else}}{{if $outrider_long}}Long{{else}}Medium{{/if}}{{/if}}<br>View: {{if $outrider_pov}}{{if $outrider_third}}Third person{{else}}You{{/if}}, {{if $outrider_past}}past{{else}}present{{/if}}{{else}}The story's own{{/if}}<br>Thoughts: {{if $outrider_thoughts}}On{{else}}Off{{/if}}<br>Narration: {{if $outrider_plain}}Plain, thoughts in italics{{else}}Italics{{/if}}<br>Tagged lines: {{if $outrider_colors}}On{{else}}Off{{/if}}<br><small>Tagged lines is for Outrider Heavy on Text Completion. A change applies from the next reply and never makes the AI reread the story.</small> |\n/let which {{pipe}} |\n/if left={{var::which}} rule=eq right=\"Replies\" {:\n    /buttons labels=[\"Short\", \"Medium\", \"Long\"] <b>Replies</b><br>Short: about 50 to 120 words. Medium: 100 to 200, matched to the moment. Long: about 250 to 450. |\n    /let pick {{pipe}} |\n    /if left={{var::pick}} rule=eq right=\"Short\" {: /setglobalvar key=outrider_short 1 | /flushglobalvar outrider_long | /echo Replies: Short. It applies from the next reply. :} |\n    /if left={{var::pick}} rule=eq right=\"Medium\" {: /flushglobalvar outrider_short | /flushglobalvar outrider_long | /echo Replies: Medium. It applies from the next reply. :} |\n    /if left={{var::pick}} rule=eq right=\"Long\" {: /flushglobalvar outrider_short | /setglobalvar key=outrider_long 1 | /echo Replies: Long. It applies from the next reply. :} |\n:} |\n/if left={{var::which}} rule=eq right=\"View\" {:\n    /buttons labels=[\"The story's own\", \"You, present\", \"Third person, past\", \"Third person, present\"] <b>View</b><br>The point of view and tense. The story's own keeps what the chat already uses. |\n    /let pick {{pipe}} |\n    /if left={{var::pick}} rule=eq right=\"The story's own\" {: /flushglobalvar outrider_pov | /flushglobalvar outrider_third | /flushglobalvar outrider_past | /echo View: The story's own. It applies from the next reply. :} |\n    /if left={{var::pick}} rule=eq right=\"You, present\" {: /setglobalvar key=outrider_pov 1 | /flushglobalvar outrider_third | /flushglobalvar outrider_past | /echo View: You, present. It applies from the next reply. :} |\n    /if left={{var::pick}} rule=eq right=\"Third person, past\" {: /setglobalvar key=outrider_pov 1 | /setglobalvar key=outrider_third 1 | /setglobalvar key=outrider_past 1 | /echo View: Third person, past. It applies from the next reply. :} |\n    /if left={{var::pick}} rule=eq right=\"Third person, present\" {: /setglobalvar key=outrider_pov 1 | /setglobalvar key=outrider_third 1 | /flushglobalvar outrider_past | /echo View: Third person, present. It applies from the next reply. :} |\n:} |\n/if left={{var::which}} rule=eq right=\"Thoughts\" {:\n    /buttons labels=[\"Off\", \"On\"] <b>Thoughts</b><br>Lets the reader into the other characters' heads. Your character's thoughts stay yours. |\n    /let pick {{pipe}} |\n    /if left={{var::pick}} rule=eq right=\"Off\" {: /flushglobalvar outrider_thoughts | /echo Thoughts: Off. It applies from the next reply. :} |\n    /if left={{var::pick}} rule=eq right=\"On\" {: /setglobalvar key=outrider_thoughts 1 | /echo Thoughts: On. It applies from the next reply. :} |\n:} |\n/if left={{var::which}} rule=eq right=\"Narration\" {:\n    /buttons labels=[\"Italics\", \"Plain, thoughts in italics\"] <b>Narration</b><br>All narration in italics, or plain narration with only unspoken thoughts in italics. |\n    /let pick {{pipe}} |\n    /if left={{var::pick}} rule=eq right=\"Italics\" {: /flushglobalvar outrider_plain | /echo Narration: Italics. It applies from the next reply. :} |\n    /if left={{var::pick}} rule=eq right=\"Plain, thoughts in italics\" {: /setglobalvar key=outrider_plain 1 | /echo Narration: Plain, thoughts in italics. It applies from the next reply. :} |\n:} |\n/if left={{var::which}} rule=eq right=\"Tagged lines\" {:\n    /buttons labels=[\"Off\", \"On\"] <b>Tagged lines</b><br>Outrider Heavy on Text Completion only: the AI tags each spoken line with its speaker's color. |\n    /let pick {{pipe}} |\n    /if left={{var::pick}} rule=eq right=\"Off\" {: /flushglobalvar outrider_colors | /echo Tagged lines: Off. It applies from the next reply. :} |\n    /if left={{var::pick}} rule=eq right=\"On\" {: /setglobalvar key=outrider_colors 1 | /echo Tagged lines: On. It applies from the next reply. :} |\n:} |\n/if left={{var::which}} rule=eq right=\"Defaults\" {: /flushglobalvar outrider_short | /flushglobalvar outrider_long | /flushglobalvar outrider_pov | /flushglobalvar outrider_third | /flushglobalvar outrider_past | /flushglobalvar outrider_thoughts | /flushglobalvar outrider_plain | /flushglobalvar outrider_colors | /echo Back to the preset's defaults. It applies from the next reply. :}",
+            "contextList": [],
+            "preventAutoExecute": true,
+            "isHidden": false,
+            "executeOnStartup": false,
+            "executeOnUser": false,
+            "executeOnAi": false,
+            "executeOnChatChange": false,
+            "executeOnGroupMemberDraft": false,
+            "executeOnNewChat": false,
+            "executeBeforeGeneration": false,
+            "automationId": ""
+        }
+    ]
+}

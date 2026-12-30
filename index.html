@@ -3,356 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Coz RP · Roleplay for SillyTavern</title>
-<meta name="description" content="Roleplay presets for SillyTavern: Worldhopper for cloud models, Outrider for local models, and the Worldhopper Engine extension for metaphysics roleplay.">
-<meta property="og:title" content="Coz RP · Roleplay for SillyTavern">
-<meta property="og:description" content="Presets for any roleplay: Worldhopper for cloud models, Outrider for local models, and the Worldhopper Engine extension for metaphysics roleplay.">
+<title>Coz RP · SillyTavern, minus the bloat</title>
+<meta name="description" content="Cache-safe presets for Claude, Gemini, and local models, alongside lightweight SillyTavern extensions for cleaner prose and easier setup.">
+<meta property="og:title" content="Coz RP · SillyTavern, minus the bloat">
+<meta property="og:description" content="Cache-safe presets for Claude, Gemini, and local models, alongside lightweight SillyTavern extensions for cleaner prose and easier setup.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://coz-rp.github.io/">
 <meta name="theme-color" content="#ff2d78">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#0c0b0d; --bg2:#141115; --card:rgba(26,22,27,.5); --line:rgba(255,255,255,.08);
-    --ink:#f1e9ee; --mut:#a99ba3; --accent:#ff2d78; --accent2:#ff5747;
-    --grad:linear-gradient(120deg,#ff2d78,#ff5747);
-    /* the Reddit banner's second color: the teal in her hair */
-    --teal:#5fe0d2; --teal-rgb:95,224,210; --grad2:linear-gradient(110deg,#ff2d78 10%,#5fe0d2 90%);
-    --you:29,158,117; --npc:127,119,221;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    background:var(--bg); color:var(--ink);
-    font-family:Inter,system-ui,sans-serif; line-height:1.6;
-    background-image:radial-gradient(1100px 560px at 82% -8%,rgba(255,45,120,.16),transparent),
-                     radial-gradient(760px 560px at 90% 30%,rgba(95,224,210,.08),transparent),
-                     radial-gradient(820px 480px at -8% 8%,rgba(255,87,71,.10),transparent),
-                     radial-gradient(900px 640px at -6% 104%,rgba(95,224,210,.07),transparent);
-    background-attachment:fixed;
-  }
-  h1,h2,h3,.brand{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em}
-  a{color:inherit;text-decoration:none}
-  code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.9em}
-  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
-
-  /* nav */
-  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);
-      background:rgba(12,11,13,.72);border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
-  .brand{font-weight:700;font-size:1.15rem;display:flex;align-items:center;gap:9px;flex:none}
-  .brand span{background:var(--grad2);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .brand .mark{width:18px;height:18px;flex:none;animation:spin 24s linear infinite}
-  .navlinks{display:flex;gap:20px;font-size:.9rem;color:var(--mut);overflow-x:auto;scrollbar-width:none;white-space:nowrap}
-  .navlinks::-webkit-scrollbar{display:none}
-  .navlinks a:hover{color:var(--ink)}
-  @media(max-width:640px){.navlinks{gap:14px;font-size:.82rem}}
-
-  /* hero + spiral */
-  header.hero{position:relative;padding:96px 0 76px;text-align:center;overflow:hidden}
-  .spiralwrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-       pointer-events:none;z-index:0}
-  .spiral{width:min(720px,125vw);height:auto;opacity:.55;animation:spin 45s linear infinite;
-       -webkit-mask:radial-gradient(circle,#000 52%,transparent 76%);
-       mask:radial-gradient(circle,#000 52%,transparent 76%)}
-  @keyframes spin{to{transform:rotate(360deg)}}
-  @media(prefers-reduced-motion:reduce){.spiral,.brand .mark{animation:none}}
-  header.hero .wrap{position:relative;z-index:1}
-  .hero .character{display:none}
-  /* wide screens: text on the left, the character standing on the hero's bottom edge on the right, the spiral behind her */
-  @media(min-width:1100px){
-    header.hero{text-align:left;padding:48px 0 0}
-    header.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:32px;align-items:end}
-    .hero .copy{align-self:center;padding-bottom:56px}
-    .hero p{margin-left:0}
-    .hero .cta{justify-content:flex-start}
-    .spiralwrap{justify-content:flex-end;padding-right:max(0px,calc(50vw - 660px))}
-    .hero .character{display:block;height:510px;width:auto;justify-self:center;
-      filter:drop-shadow(0 0 30px rgba(95,224,210,.30)) drop-shadow(0 0 60px rgba(255,45,120,.18)) drop-shadow(0 10px 30px rgba(0,0,0,.6))}
-  }
-  .pill{display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
-       padding:5px 12px;border-radius:20px;border:1px solid rgba(var(--teal-rgb),.4);color:#9ff0e6;
-       background:rgba(var(--teal-rgb),.08);margin-bottom:18px}
-  .hero h1{font-size:clamp(2.3rem,6.6vw,3.9rem);line-height:1.05}
-  .hero h1 span{background:var(--grad2);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero p{color:var(--mut);font-size:1.12rem;max-width:600px;margin:18px auto 0}
-  .cta{display:flex;gap:12px;justify-content:center;margin-top:32px;flex-wrap:wrap}
-  .btn{padding:12px 20px;border-radius:12px;font-weight:600;font-size:.95rem;
-       border:1px solid var(--line);transition:.15s;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
-  .btn.primary{background:var(--grad);color:#12070c;border:none}
-  .btn.primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
-  .btn.ghost{background:rgba(20,17,21,.5)}
-  .btn.ghost:hover{background:var(--card);border-color:rgba(var(--teal-rgb),.6)}
-
-  /* sections */
-  section{padding:56px 0;border-top:1px solid var(--line)}
-  .eyebrow{color:var(--teal);font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
-  section h2{font-size:1.9rem;margin:6px 0 8px}
-  section .lede{color:var(--mut);max-width:640px;margin-bottom:28px}
-  section .lede b{color:var(--ink)}
-
-  /* cards of content */
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  .note + .grid3{margin-top:16px}
-  @media(max-width:760px){.grid,.grid3{grid-template-columns:1fr}}
-  .pcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;
-         transition:.18s;position:relative;overflow:hidden;display:flex;flex-direction:column}
-  .pcard:hover{border-color:rgba(var(--teal-rgb),.55);transform:translateY(-2px)}
-  .pcard .tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.06em;
-       padding:4px 10px;border-radius:20px;background:rgba(255,45,120,.15);color:#ff9ec2;margin-bottom:14px}
-  .pcard .pdl{margin-top:auto;align-self:stretch;justify-content:center;text-align:center;padding:9px 12px;font-size:.9rem}
-  .pcard .tag.gem{background:rgba(255,87,71,.15);color:#ffb3a6}
-  .pcard .tag.ds{background:rgba(120,140,255,.15);color:#c3ccff}
-  .pcard .tag.glm{background:rgba(70,200,150,.15);color:#a6ecd0}
-  .pcard .tag.km{background:rgba(220,180,90,.15);color:#f0dca8}
-  /* five model cards: the two main ones (Shifter, Planeswalker) wide on the first row, the other three below */
-  .grid5{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
-  .grid5>*{grid-column:span 2} .grid5>.big{grid-column:span 3}
-  .grid5 .pcard.big{padding:26px;border:1px solid transparent;
-       background:linear-gradient(#151217,#151217) padding-box,linear-gradient(120deg,rgba(255,45,120,.55),rgba(var(--teal-rgb),.55)) border-box}
-  .grid5 .pcard.big h3{font-size:1.45rem}
-  @media(max-width:1000px){.grid5{grid-template-columns:repeat(2,1fr)} .grid5>*,.grid5>.big{grid-column:auto} .grid5>:last-child{grid-column:1/-1}}
-  @media(max-width:560px){.grid5{grid-template-columns:1fr}}
-  .getpreset{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 18px}
-  .pcard h3{font-size:1.3rem;margin-bottom:6px}
-  .pcard .ver{color:var(--mut);font-size:.85rem}
-  .pcard .models{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}
-  .pcard .models span{flex-basis:100%;color:var(--mut);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
-  .pcard .models b{font-size:.82rem;font-weight:600;padding:3px 9px;border-radius:8px;border:1px solid var(--line)}
-  .grid5 .pcard{padding:20px}
-  .grid5 .pcard h3{font-size:1.15rem;margin-bottom:10px}
-  .grid5 .pcard .for{margin:0 0 18px;font-size:.9rem;line-height:1.5;color:var(--mut)} .grid5 .pcard .for span{white-space:nowrap}
-  .pcard p{color:var(--mut);font-size:.95rem;margin:12px 0 20px;flex:1}
-  .dlbtn{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.9rem;
-       color:var(--accent);border:1px solid var(--line);padding:9px 16px;border-radius:10px;transition:.15s}
-  .dlbtn:hover{background:rgba(255,45,120,.12);border-color:var(--accent)}
-  .feat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
-  .feat h3{font-size:1.02rem;margin-bottom:6px}
-  .feat p{color:var(--mut);font-size:.9rem}
-
-  .note{position:relative;margin-top:20px;background:var(--card);border:1px solid var(--line);
-       border-radius:0 12px 12px 0;padding:16px 20px 16px 22px;color:var(--mut);font-size:.92rem}
-  .note::before{content:'';position:absolute;left:-1px;top:-1px;bottom:-1px;width:3px;background:linear-gradient(#ff2d78,var(--teal))}
-  .note b{color:var(--ink)}
-  .note a{color:var(--accent);font-weight:600}
-  .note a:hover{text-decoration:underline}
-
-  /* install box */
-  .install{background:rgba(20,17,21,.75);border:1px solid rgba(var(--teal-rgb),.3);border-radius:16px;padding:20px 22px;margin-bottom:26px}
-  .install .step{color:var(--mut);font-size:.92rem;margin-bottom:10px}
-  .install .step b{color:var(--ink)}
-  .urlrow{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
-  .urlrow code{flex:1;min-width:0;display:flex;align-items:center;padding:11px 14px;border-radius:10px;
-       background:#0a090b;border:1px solid var(--line);color:#ffd0e1;overflow-x:auto;white-space:nowrap}
-  .urlrow button{font:inherit;font-weight:600;font-size:.9rem;padding:10px 18px;border-radius:10px;border:none;
-       background:var(--grad);color:#12070c;cursor:pointer}
-  .install .after{color:var(--mut);font-size:.86rem;margin-top:12px}
-
-  /* the in-chat look, recreated */
-  .demo{margin-top:26px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#131114}
-  .demo .cap{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);padding:10px 16px;border-bottom:1px solid var(--line)}
-  .demo .body{padding:14px}
-  .strip{display:flex;gap:8px;overflow-x:auto;padding:6px;border:1px solid var(--line);border-radius:10px;background:#1a171b;margin-bottom:14px}
-  .chip{display:inline-flex;align-items:center;gap:8px;flex:none;height:34px;padding:0 14px 0 11px;border-radius:17px;
-       border:1px solid rgba(255,255,255,.14);font-size:.8rem;line-height:1.15}
-  .chip b{display:block;font-size:.85rem}
-  .chip small{display:block;opacity:.7;font-size:.72rem}
-  .chip.npc{border-color:rgba(var(--npc),.6);background:rgba(var(--npc),.14)}
-  .chip.you{border-color:rgba(var(--you),.95);background:rgba(var(--you),.22)}
-  .chip .dot{width:9px;height:9px;border-radius:50%}
-  .chip.npc .dot{background:rgb(var(--npc))} .chip.you .dot{background:rgb(var(--you))}
-  .strip .mlabel{flex:none;width:22px;display:flex;align-items:center;justify-content:center;font-size:15px;filter:grayscale(1) brightness(1.6);opacity:.6}
-  .chip .ico{width:14px;height:14px;flex:none} .chip.you .ico{fill:rgb(var(--you))} .chip.npc .ico{fill:rgb(var(--npc))}
-  .msg{font-size:.93rem;color:#ddd3d8}
-  .msg .who{font-family:'Space Grotesk';font-weight:600;margin-bottom:6px;color:var(--ink)}
-  .msg .who .as{font-size:.72rem;font-weight:600;margin-left:8px;padding:2px 9px;border-radius:10px;
-       background:rgba(var(--you),.22);border:1px solid rgba(var(--you),.8);color:#a6f0d4}
-  .msg p{margin:6px 0} .msg em{color:#cfc3ca} .msg q{color:#ffb38a;quotes:'"' '"'}
-  /* the Engine's moment boxes, as its style.css draws them: a card in the mode's color, its label a pill on the top edge */
-  .ctlbox,.possess{--mc:212,83,126;position:relative;margin:22px 0 10px;padding:14px 14px 10px;border-radius:14px;
-       border:1px solid rgba(var(--mc),.38);background:rgba(var(--mc),.07);box-shadow:0 0 22px rgba(var(--mc),.1)}
-  .ctlbox{border-left:4px solid rgba(var(--mc),.9)}
-  .possess{--mc:178,126,255;background:linear-gradient(135deg,rgba(118,70,230,.14),rgba(214,64,170,.08))}
-  .ctlbox::before,.possess::before{position:absolute;top:-.85em;left:14px;padding:.15em .8em;border-radius:999px;
-       border:1px solid rgba(var(--mc),.45);background:linear-gradient(rgba(var(--mc),.14),rgba(var(--mc),.14)),#131114;
-       color:rgb(var(--mc));font-size:.62rem;font-weight:600;line-height:1.5;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap}
-  .ctlbox::before{content:'✦ control'} .possess::before{content:'◈ possession'}
-  .demo + .demo{margin-top:14px}
-  .lane{margin:6px 0;padding:3px 10px;border-left:3px solid rgba(var(--h),.85);border-radius:0 8px 8px 0;background:rgba(var(--h),.08)}
-  .lane-name{display:inline-block;margin-right:6px;padding:0 8px;border-radius:999px;border:1px solid rgba(var(--h),.7);
-       background:rgba(var(--h),.2);font-size:.74rem;font-weight:600;color:var(--ink)}
-  /* the message box's tab per body (All, your own body, each body you run), the open one underlined in its color */
-  .tabs{display:flex;gap:2px;margin-top:16px;padding:6px 8px 0;border:1px solid var(--line);border-bottom:none;
-       border-radius:10px 10px 0 0;background:#1a171b;overflow-x:auto}
-  .tab{--h:150,150,160;display:inline-flex;align-items:center;gap:6px;flex:none;padding:3px 10px 6px;font-size:.78rem;
-       color:var(--mut);border-bottom:2px solid transparent}
-  .tab::before{content:'';width:7px;height:7px;border-radius:50%;background:rgb(var(--h))}
-  .tab small{opacity:.65}
-  .tab.on{color:var(--ink);border-bottom-color:rgb(var(--h))}
-  .box{padding:10px 12px;border:1px solid var(--line);border-radius:0 0 10px 10px;background:#161317;color:#ddd3d8;font-size:.9rem}
-  .caret{display:inline-block;width:1px;height:1.05em;background:#ddd3d8;vertical-align:-3px;animation:blink 1.1s steps(1) infinite}
-  @keyframes blink{50%{opacity:0}}
-  @media (prefers-reduced-motion:reduce){.caret{animation:none}}
-  .demo .foot{color:var(--mut);font-size:.8rem;margin-top:10px}
-
-  /* The presets' own band, built like the Engine's below: its Reddit header's pink night sky, with Coz on the moon beside
-     the heading. The moon's bottom sits on the heading's rule. */
-  section.presets{--pk-rgb:255,134,192;position:relative;padding:64px 0;border-top:1px solid rgba(var(--pk-rgb),.3);
-       background:#0d0a14;
-       background-image:radial-gradient(760px 520px at 86% 4%,rgba(var(--pk-rgb),.17),transparent 70%),
-                        radial-gradient(700px 560px at 102% 100%,rgba(var(--teal-rgb),.08),transparent 70%),
-                        radial-gradient(640px 480px at -6% 34%,rgba(124,92,255,.10),transparent 70%)}
-  .presets .eyebrow{color:#ff86c0}
-  .presets .phead{display:grid;grid-template-columns:minmax(0,1fr) 370px;column-gap:24px;align-items:end;
-       border-bottom:1px solid rgba(var(--pk-rgb),.25);margin-bottom:28px}
-  .presets .phead .copy{align-self:center;padding-bottom:28px}
-  .presets .plock{margin:10px 0 18px;line-height:.92;letter-spacing:-.02em}
-  .presets .plock .name{display:block;font-weight:500;font-size:clamp(1.7rem,4.4vw,2.5rem)}
-  .presets .plock .word{display:block;margin-top:4px;font-weight:700;font-size:clamp(3.2rem,10vw,5.6rem);letter-spacing:.02em}
-  .presets .plock .word b{background:linear-gradient(100deg,#ff9fce,#ff6fb2 55%,#7fe6e3);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .presets .phead .lede{margin-bottom:0}
-  .presets .pcoz img{display:block;width:100%;height:auto}
-  @media(max-width:860px){.presets .phead{grid-template-columns:1fr} .presets .pcoz{display:none}}
-  .presets .note::before{background:linear-gradient(#ff86c0,var(--teal))}
-  /* Outrider's band, the local-model presets, in its Reddit header's colors: racetrack green, cream, and a little coral,
-     with Coz as a racer beside the heading. She stands on the heading's rule like the other two. */
-  section.outrider{--accent:#8fe8ad;--gr-rgb:126,224,160;--grad:linear-gradient(120deg,#b4f3c8,#6fd898);
-       position:relative;padding:64px 0;border-top:1px solid rgba(var(--gr-rgb),.3);
-       background:#08100b;
-       background-image:radial-gradient(760px 520px at 86% 4%,rgba(var(--gr-rgb),.13),transparent 70%),
-                        radial-gradient(700px 560px at 102% 100%,rgba(255,117,102,.07),transparent 70%),
-                        radial-gradient(640px 480px at -6% 34%,rgba(var(--gr-rgb),.06),transparent 70%)}
-  .outrider .eyebrow{color:var(--accent)}
-  .outrider .ohead{display:grid;grid-template-columns:minmax(0,1fr) 270px;column-gap:28px;align-items:end;
-       border-bottom:1px solid rgba(var(--gr-rgb),.25);margin-bottom:28px}
-  .outrider .ohead .copy{align-self:center;padding-bottom:28px}
-  .outrider .olock{margin:10px 0 18px;line-height:.92;letter-spacing:-.02em}
-  .outrider .olock .name{display:block;font-weight:500;font-size:clamp(1.7rem,4.4vw,2.5rem)}
-  .outrider .olock .word{display:block;margin-top:4px;font-weight:700;font-size:clamp(3.2rem,10vw,5.6rem);letter-spacing:.02em}
-  .outrider .olock .word b{background:linear-gradient(100deg,#fdf8ee,#b4f3c8 55%,#6fd898);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .outrider .ohead .lede{margin-bottom:0}
-  .outrider .ocoz{filter:drop-shadow(0 0 18px rgba(var(--gr-rgb),.14))}
-  .outrider .ocoz img{display:block;width:100%;height:auto}
-  @media(max-width:860px){.outrider .ohead{grid-template-columns:1fr} .outrider .ocoz{display:none}}
-  .outrider .note::before{background:linear-gradient(var(--accent),#ff7566)}
-  .outrider .pcard:hover,.outrider .chips .chip:hover{border-color:rgba(var(--gr-rgb),.55)}
-  .outrider .pcard .tag{background:rgba(255,117,102,.14);color:#ffb3a8}
-  .outrider .pcard p{margin:10px 0 0} .outrider .pcard p.for{flex:none;margin-top:0}
-  .outrider .pcard p.for a{border-bottom:1px dotted rgba(255,255,255,.3)} .outrider .pcard p.for a:hover{color:var(--ink)}
-  .outrider h3.sub[id]{scroll-margin-top:76px} .outrider .pcard .pdl{margin-top:20px}
-  /* what it does, as a plain two-column list: no boxes, so it doesn't read as more preset cards */
-  .oticks{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:9px 32px;margin:26px 2px 0;color:var(--mut);font-size:.95rem}
-  .oticks li{position:relative;padding-left:22px}
-  .oticks li::before{content:'';position:absolute;left:2px;top:.5em;width:9px;height:5px;border-left:2px solid var(--accent);
-       border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
-  @media(max-width:760px){.oticks{grid-template-columns:1fr}}
-  .outrider .ogroup{margin-top:16px;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
-  .outrider .ogroup + .chips{margin-top:8px}
-  .outrider h3.sub{font-size:1.2rem;margin:34px 0 6px}
-  .outrider p.sub{color:var(--mut);font-size:.92rem;margin-bottom:14px;max-width:640px}
-  .outrider ol.steps li::before{background:var(--grad)}
-  .outrider .pdls{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px} .outrider .pdls .btn{padding:10px 14px;font-size:.88rem}
-  .outrider .chips.odl{margin-top:14px} .outrider .chips.odl .chip{color:var(--ink)}
-  .outrider h3.sub#tack{margin-top:30px} .outrider .install{border-color:rgba(var(--gr-rgb),.35);margin-bottom:0} .outrider .urlrow code{color:#c9f6d8}
-  .otable table.slim{min-width:0}
-  .otable{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
-  .otable table{width:100%;min-width:760px;border-collapse:collapse;font-size:.82rem}
-  .otable th{text-align:left;font:600 .7rem Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);
-       padding:12px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
-  .otable td{padding:10px 6px;border-bottom:1px solid var(--line);color:var(--mut);white-space:nowrap}
-  .otable tr:last-child td{border-bottom:none}
-  .otable td:first-child{color:var(--ink);font-weight:600} .otable th:first-child,.otable td:first-child{padding-left:16px}
-  .otable td b{color:var(--accent);font-weight:600}
-  .navlinks a.out{color:#b4f3c8} .navlinks a.out:hover{color:#8fe8ad}
-  .navlinks a.pre{color:#ffa8d2} .navlinks a.pre:hover{color:#ff86c0}
-  .btn.out{border-color:rgba(126,224,160,.45);color:#c9f6d8} .btn.out:hover{border-color:#8fe8ad;background:rgba(126,224,160,.10)}
-  .btn.pre{border-color:rgba(255,134,192,.5);color:#ffc4e0} .btn.pre:hover{border-color:#ff86c0;background:rgba(255,134,192,.10)}
-  .hero .cta .btn{padding:11px 15px;font-size:.9rem}
-  /* The Engine's own section, in its own colors (its Reddit header's): amber, the possession glow, and teal, on a warmer
-     band, with Coz already possessed beside the heading. */
-  section.engine{--accent:#ffb547;--amber-rgb:255,176,60;--grad:linear-gradient(120deg,#ffc061,#ff9f43);
-       position:relative;padding:64px 0;border-top:1px solid rgba(var(--amber-rgb),.35);border-bottom:1px solid rgba(var(--amber-rgb),.35);
-       background:#0b0a0c;
-       background-image:radial-gradient(760px 520px at 86% 4%,rgba(var(--amber-rgb),.15),transparent 70%),
-                        radial-gradient(700px 560px at 102% 100%,rgba(var(--teal-rgb),.10),transparent 70%),
-                        radial-gradient(640px 480px at -6% 34%,rgba(var(--amber-rgb),.06),transparent 70%)}
-  section.engine + section{border-top:none}
-  .engine .eyebrow{color:var(--accent)}
-  .engine .ehead{display:grid;grid-template-columns:minmax(0,1fr) 280px;column-gap:28px;align-items:end;
-       border-bottom:1px solid rgba(var(--amber-rgb),.25);margin-bottom:28px}
-  .engine .ehead .copy{align-self:center;padding-bottom:28px}
-  .engine .elock{margin:10px 0 18px;line-height:.92;letter-spacing:-.02em}
-  .engine .elock .name{display:block;font-weight:500;font-size:clamp(1.7rem,4.4vw,2.5rem)}
-  .engine .elock .word{display:flex;align-items:baseline;gap:.22em;margin-top:4px;font-weight:700;font-size:clamp(3.2rem,10vw,5.6rem);letter-spacing:.02em}
-  .engine .elock .word b{background:linear-gradient(100deg,#ffc061,#ff9f43 60%,#ffb35c);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .engine .ehead .lede{margin-bottom:0}
-  /* her render cuts his arm off at its right edge, so that edge fades out; she stands on the heading's bottom rule. The
-     fade is on the picture and the glow on its wrapper: a glow under the same mask gets cut off at the picture's box. */
-  .engine .ecoz{filter:drop-shadow(0 0 18px rgba(var(--amber-rgb),.16))}
-  .engine .ecoz img{display:block;width:100%;height:auto;
-       -webkit-mask:linear-gradient(to left,transparent,#000 9%);mask:linear-gradient(to left,transparent,#000 9%)}
-  @media(max-width:860px){.engine .ehead{grid-template-columns:1fr} .engine .ecoz{display:none}}
-  .engine .note::before{background:linear-gradient(var(--accent),var(--teal))}
-  .engine .install{border-color:rgba(var(--amber-rgb),.35)}
-  .engine .urlrow code{color:#ffe2b0}
-  .engine .eshot{margin:28px 0 26px}
-  .engine .eshot img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.12);
-       box-shadow:0 30px 80px -30px rgba(0,0,0,.9),0 0 70px -24px rgba(var(--amber-rgb),.35)}
-  .engine .eshot figcaption{color:var(--mut);font-size:.84rem;margin-top:10px;text-align:center}
-  .engine .feat.new{border-color:rgba(var(--amber-rgb),.4)}
-  .engine .feat.new h3::after{content:'New';margin-left:8px;padding:1px 8px;border-radius:999px;vertical-align:2px;
-       font:600 .62rem Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#ffcf85;
-       border:1px solid rgba(var(--amber-rgb),.5);background:rgba(var(--amber-rgb),.12)}
-  .navlinks a.eng{color:#ffcf85} .navlinks a.eng:hover{color:#ffb547}
-  .btn.eng{border-color:rgba(255,181,71,.45);color:#ffd9a0} .btn.eng:hover{border-color:#ffb547;background:rgba(255,181,71,.10)}
-
-  /* chips of links */
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-  .chips .chip{height:auto;padding:7px 12px;border-radius:9px;background:rgba(20,17,21,.6);font-size:.82rem;color:var(--mut)}
-  .chips .chip:hover{border-color:rgba(var(--teal-rgb),.6);color:var(--ink)}
-  details.more{margin-top:18px;color:var(--mut);font-size:.92rem}
-  details.more summary{cursor:pointer;color:var(--ink);font-weight:600}
-
-  /* steps */
-  ol.steps{list-style:none;counter-reset:s;display:grid;gap:14px}
-  ol.steps li{counter-increment:s;padding:16px 18px 16px 56px;position:relative;
-       background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--mut)}
-  ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;
-       border-radius:8px;background:var(--grad2);color:#12070c;font-weight:700;
-       display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk'}
-  ol.steps li b{color:var(--ink)}
-  ol.steps a{color:var(--accent);font-weight:600}
-
-  .about p{color:var(--mut);max-width:640px}
-  .about a.link{color:var(--accent);border-bottom:1px solid transparent}
-  .about a.link:hover{border-color:var(--accent)}
-
-  footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:var(--mut);font-size:.85rem}
-  .badge18{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:3px 9px;
-       font-size:.72rem;color:#ff9ec2;margin-bottom:10px}
-  footer a{color:var(--accent)}
-</style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-
 <nav>
   <div class="wrap">
-    <div class="brand">
+    <a class="brand" href="">
       <svg class="mark" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <path d="M 200.00 200.00 L 200.35 200.03 L 200.70 200.11 L 201.03 200.25 L 201.35 200.45 L 201.63 200.69 L 201.89 200.98 L 202.10 201.32 L 202.28 201.69 L 202.40 202.10 L 202.47 202.54 L 202.49 203.01 L 202.44 203.49 L 202.33 203.98 L 202.16 204.47 L 201.93 204.96 L 201.63 205.44 L 201.26 205.90 L 200.83 206.33 L 200.34 206.73 L 199.79 207.09 L 199.19 207.40 L 198.53 207.66 L 197.83 207.86 L 197.09 208.00 L 196.31 208.06 L 195.50 208.05 L 194.68 207.96 L 193.84 207.79 L 192.99 207.53 L 192.15 207.19 L 191.32 206.76 L 190.52 206.24 L 189.74 205.63 L 189.00 204.93 L 188.30 204.16 L 187.67 203.30 L 187.09 202.37 L 186.59 201.37 L 186.17 200.30 L 185.84 199.17 L 185.60 197.99 L 185.46 196.77 L 185.42 195.52 L 185.50 194.23 L 185.69 192.94 L 185.99 191.63 L 186.42 190.34 L 186.96 189.05 L 187.63 187.80 L 188.41 186.58 L 189.31 185.41 L 190.32 184.30 L 191.45 183.26 L 192.68 182.30 L 194.00 181.44 L 195.43 180.67 L 196.93 180.02 L 198.51 179.48 L 200.16 179.07 L 201.86 178.80 L 203.61 178.67 L 205.39 178.68 L 207.19 178.84 L 209.00 179.16 L 210.80 179.63 L 212.59 180.26 L 214.34 181.05 L 216.04 181.99 L 217.69 183.08 L 219.26 184.33 L 220.74 185.71 L 222.12 187.24 L 223.39 188.90 L 224.53 190.68 L 225.54 192.57 L 226.40 194.56 L 227.10 196.64 L 227.64 198.81 L 228.00 201.03 L 228.18 203.31 L 228.18 205.62 L 227.98 207.95 L 227.58 210.28 L 227.00 212.60 L 226.21 214.90 L 225.23 217.14 L 224.06 219.33 L 222.69 221.43 L 221.14 223.44 L 219.42 225.34 L 217.53 227.10 L 215.47 228.73 L 213.27 230.20 L 210.93 231.50 L 208.47 232.61 L 205.89 233.54 L 203.23 234.25 L 200.49 234.76 L 197.68 235.04 L 194.84 235.09 L 191.97 234.91 L 189.10 234.50 L 186.25 233.84 L 183.43 232.95 L 180.66 231.83 L 177.97 230.47 L 175.38 228.88 L 172.90 227.07 L 170.55 225.05 L 168.35 222.82 L 166.33 220.40 L 164.49 217.81 L 162.85 215.04 L 161.43 212.13 L 160.24 209.09 L 159.29 205.94 L 158.59 202.69 L 158.15 199.36 L 157.98 195.99 L 158.09 192.58 L 158.47 189.17 L 159.14 185.76 L 160.08 182.40 L 161.30 179.10 L 162.80 175.88 L 164.56 172.77 L 166.59 169.79 L 168.87 166.95 L 171.39 164.30 L 174.13 161.83 L 177.09 159.58 L 180.25 157.55 L 183.58 155.78 L 187.07 154.27 L 190.69 153.03 L 194.44 152.08 L 198.27 151.44 L 202.17 151.10 L 206.12 151.08 L 210.08 151.38 L 214.03 152.00 L 217.95 152.94 L 221.81 154.21 L 225.57 155.79 L 229.23 157.68 L 232.74 159.88 L 236.09 162.37 L 239.24 165.14 L 242.19 168.17 L 244.90 171.45 L 247.35 174.97 L 249.52 178.69 L 251.40 182.60 L 252.97 186.68 L 254.22 190.90 L 255.13 195.23 L 255.68 199.65 L 255.89 204.12 L 255.73 208.63 L 255.21 213.14 L 254.32 217.62 L 253.07 222.04 L 251.45 226.37 L 249.48 230.58 L 247.16 234.65 L 244.51 238.54 L 241.54 242.23 L 238.26 245.68 L 234.69 248.88 L 230.85 251.80 L 226.77 254.42 L 222.47 256.72 L 217.97 258.67 L 213.30 260.27 L 208.49 261.49 L 203.57 262.32 L 198.57 262.76 L 193.52 262.80 L 188.46 262.43 L 183.41 261.65 L 178.42 260.46 L 173.51 258.87 L 168.72 256.87 L 164.08 254.49 L 159.62 251.72 L 155.38 248.59 L 151.38 245.11 L 147.65 241.30 L 144.22 237.18 L 141.12 232.78 L 138.36 228.12 L 135.98 223.22 L 133.99 218.12 L 132.40 212.86 L 131.24 207.45 L 130.51 201.94 L 130.22 196.37 L 130.38 190.75 L 131.00 185.15 L 132.07 179.58 L 133.58 174.08 L 135.55 168.70 L 137.95 163.47 L 140.78 158.43 L 144.02 153.60 L 147.65 149.03 L 151.66 144.74 L 156.02 140.77 L 160.70 137.14 L 165.69 133.89 L 170.94 131.03 L 176.44 128.59 L 182.13 126.59 L 188.00 125.05 L 194.00 123.98 L 200.10 123.39 L 206.25 123.29 L 212.41 123.68 L 218.56 124.57 L 224.64 125.96 L 230.61 127.84 L 236.45 130.20 L 242.10 133.04 L 247.53 136.33 L 252.70 140.07 L 257.57 144.22 L 262.12 148.78 L 266.30 153.70 L 270.10 158.97 L 273.47 164.55 L 276.40 170.41 L 278.86 176.50 L 280.83 182.81 L 282.30 189.28 L 283.25 195.87 L 283.67 202.55 L 283.55 209.27 L 282.89 215.98 L 281.69 222.65 L 279.95 229.22 L 277.68 235.67 L 274.89 241.94 L 271.60 247.98 L 267.81 253.77 L 263.56 259.26 L 258.86 264.41 L 253.74 269.19 L 248.23 273.56 L 242.37 277.49 L 236.19 280.95 L 229.72 283.92 L 223.01 286.37 L 216.10 288.28 L 209.03 289.64 L 201.84 290.43 L 194.59 290.64 L 187.31 290.27 L 180.06 289.31 L 172.88 287.77 L 165.82 285.65 L 158.93 282.97 L 152.25 279.72 L 145.83 275.94 L 139.70 271.64 L 133.92 266.84 L 128.52 261.58 L 123.54 255.88 L 119.02 249.78 L 114.98 243.31 L 111.47 236.51 L 108.49 229.43 L 106.09 222.10 L 104.27 214.58 L 103.06 206.91 L 102.46 199.14 L 102.49 191.31 L 103.15 183.49 L 104.43 175.71 L 106.34 168.04 L 108.87 160.52 L 112.01 153.19 L 115.73 146.12 L 120.02 139.35 L 124.86 132.91 L 130.22 126.86 L 136.06 121.25 L 142.36 116.10 L 149.07 111.45 L 156.16 107.34 L 163.58 103.80 L 171.28 100.86 L 179.23 98.54 L 187.36 96.85 L 195.63 95.81 L 203.98 95.44 L 212.37 95.74 L 220.73 96.72 L 229.01 98.36 L 237.17 100.67 L 245.14 103.64 L 252.87 107.25 L 260.31 111.48 L 267.41 116.30 L 274.13 121.70 L 280.41 127.64 L 286.22 134.08 L 291.51 140.99 L 296.25 148.32 L 300.40 156.04 L 303.92 164.09 L 306.80 172.42 L 309.02 180.98 L 310.54 189.72 L 311.36 198.58 L 311.47 207.51 L 310.87 216.45 L 309.55 225.33 L 307.51 234.11 L 304.77 242.73 L 301.33 251.13 L 297.23 259.24 L 292.47 267.03 L 287.09 274.44 L 281.11 281.41 L 274.57 287.90 L 267.52 293.87 L 259.98 299.27 L 252.02 304.06 L 243.67 308.21 L 234.99 311.70 L 226.03 314.48 L 216.84 316.55 L 207.50 317.87 L 198.05 318.45 L 188.56 318.27 L 179.08 317.32 L 169.68 315.62 L 160.42 313.16 L 151.36 309.96 L 142.56 306.04 L 134.08 301.40 L 125.97 296.09 L 118.29 290.13 L 111.09 283.55 L 104.42 276.40 L 98.32 268.72 L 92.85 260.55 L 88.03 251.94 L 83.90 242.95 L 80.50 233.63 L 77.85 224.04 L 75.96 214.24 L 74.87 204.30 L 74.57 194.27 L 75.08 184.22 L 76.39 174.21 L 78.51 164.32 L 81.42 154.60 L 85.10 145.11 L 89.55 135.93 L 94.73 127.10 L 100.62 118.70 L 107.18 110.77 L 114.37 103.38 L 122.15 96.56 L 130.48 90.37 L 139.30 84.85 L 148.55 80.04 L 158.19 75.98 L 168.15 72.69 L 178.37 70.20 L 188.78 68.53 L 199.32 67.70 L 209.92 67.72 L 220.52 68.58 L 231.04 70.30 L 241.41 72.86 L 251.58 76.25 L 261.46 80.45 L 271.01 85.44 L 280.15 91.20 L 288.82 97.68 L 296.96 104.86 L 304.53 112.68 L 311.46 121.11 L 317.71 130.09 L 323.24 139.56 L 328.01 149.48 L 331.98 159.76 L 335.12 170.36 L 337.40 181.21 L 338.82 192.23 L 339.35 203.36 L 338.99 214.52 L 337.73 225.64 L 335.59 236.66 L 332.56 247.50 L 328.66 258.09 L 323.92 268.35 L 318.36 278.23 L 312.00 287.66 L 304.90 296.57 L 297.09 304.91 L 288.62 312.61 L 279.53 319.62 L 269.89 325.91 L 259.75 331.41 L 249.18 336.10 L 238.24 339.94 L 227.00 342.89 L 215.53 344.95 L 203.90 346.08 L 192.20 346.28 L 180.49 345.54 L 168.84 343.86 L 157.34 341.25 L 146.06 337.72 L 135.08 333.29 L 124.45 327.98 L 114.26 321.82 L 104.57 314.85 L 95.45 307.11 L 86.96 298.65 L 79.15 289.51 L 72.08 279.76 L 65.80 269.44 L 60.36 258.63 L 55.78 247.40 L 52.11 235.80 L 49.37 223.92 L 47.59 211.84 L 46.78 199.62 L 46.94 187.35 L 48.09 175.10 L 50.22 162.95 L 53.33 150.99 L 57.39 139.29 L 62.38 127.92 L 68.28 116.96 L 75.05 106.49 L 82.66 96.57 L 91.06 87.27 L 100.19 78.65 L 110.00 70.77 L 120.44 63.68 L 131.43 57.44 L 142.92 52.09 L 154.82 47.66 L 167.06 44.19 L 179.58 41.70 L 192.27 40.22 L 205.08 39.76 L 217.91 40.33 L 230.68 41.92 L 243.31 44.54 L 255.72 48.16 L 267.82 52.78 L 279.54 58.36 L 290.80 64.87 L 301.53 72.29 L 311.66 80.55 L 321.11 89.61 L 329.82 99.43 L 337.74 109.93 L 344.81 121.06 L 350.98 132.74 L 356.21 144.90 L 360.45 157.47 L 363.69 170.36 L 365.89 183.50 L 367.03 196.81 L 367.10 210.19 L 366.11 223.56 L 364.04 236.83 L 360.91 249.93 L 356.73 262.76 L 351.53 275.24 L 345.34 287.30 L 338.19 298.84 L 330.12 309.79 L 321.18 320.09 L 311.43 329.66 L 300.92 338.44 L 289.72 346.36 L 277.89 353.38 L 265.52 359.44 L 252.68 364.50 L 239.44 368.53 L 225.90 371.50 L 212.14 373.37 L 198.24 374.14 L 184.30 373.80 L 170.40 372.34 L 156.64 369.76 L 143.09 366.09 L 129.86 361.34 L 117.02 355.53 L 104.67 348.70 L 92.88 340.89 L 81.72 332.14 L 71.28 322.51 L 61.63 312.06 L 52.82 300.84 L 44.93 288.93 L 38.00 276.41 L 32.08 263.34 L 27.21 249.82 L 23.44 235.92 L 20.78 221.74 L 19.26 207.36 L 18.89 192.88 L 19.69 178.39 L 21.65 163.98 L 24.75 149.74 L 29.00 135.77 L 34.36 122.16 L 40.80 109.00 L 48.29 96.37 L 56.78 84.35 L 66.22 73.03 L 76.56 62.48 L 87.73 52.78 L 99.66 43.98 L 112.29 36.14 L 125.52 29.33 L 139.28 23.59 L 153.48 18.96 L 168.04 15.47 L 182.86 13.15 L 197.84 12.03 L 212.89 12.10 L 227.92 13.38 L 242.82 15.87 L 257.51 19.54 L 271.88 24.38 L 285.85 30.37 L 299.31 37.47 L 312.19 45.64 L 324.40 54.83 L 335.85 64.99 L 346.48 76.05 L 356.20 87.94 L 364.96 100.60 L 372.70 113.94 L 379.35 127.89 L 384.88 142.34 L 389.24 157.23 L 392.40 172.44 L 394.35 187.88" fill="none" stroke="#ff2d78" stroke-width="10" stroke-linecap="round"/>
       </svg>
       Coz<span>RP</span>
-    </div>
+    </a>
     <div class="navlinks">
-      <a class="pre" href="#presets">WH Presets</a>
-      <a class="out" href="#outrider">Outrider</a>
-      <a class="eng" href="#engine">Engine</a>
-      <a href="#builder">Card Builder</a>
-      <a href="#regex">Regex</a>
-      <a href="#setup">Setup</a>
+      <a class="pre" href="cozplay/">Cozplay</a>
+      <a class="out" href="outrider/">Outrider</a>
+      <a class="dui" href="dui/">DUI</a>
+      <a class="eng" href="metaphysics/">Metaphysics</a>
+      <a class="arc" href="archive/">Archive</a>
       <a href="#about">About</a>
     </div>
   </div>
@@ -374,362 +50,52 @@
   </div>
   <div class="wrap">
     <div class="copy">
-    <div class="pill">Worldhopper 1.4</div>
-    <h1>Roleplay for<br><span>SillyTavern</span></h1>
-    <p>Presets for any roleplay: Worldhopper for cloud models, and Outrider for local ones. The Worldhopper Engine extension adds possession, body swaps, mind control, hive minds, dolls, time stops, and every other way to roleplay metaphysics.</p>
-    <div class="cta">
-      <a class="btn ghost pre" href="#presets">Worldhopper Presets</a>
-      <a class="btn ghost out" href="#outrider">Outrider Presets</a>
-      <a class="btn ghost eng" href="#engine">Worldhopper Engine</a>
-    </div>
+      <div class="pill">SillyTavern Presets &amp; Extensions</div>
+      <h1>SillyTavern,<br><span>minus the bloat.</span></h1>
+      <p>Cache-safe presets for Claude, Gemini, and local models, alongside lightweight extensions built for cleaner prose and easier setup.</p>
+      <div class="cta">
+        <a class="btn ghost pre" href="cozplay/">Cozplay v1</a>
+        <a class="btn ghost out" href="outrider/">Outrider v2</a>
+        <a class="btn ghost dui" href="dui/">DUI v5</a>
+        <a class="btn ghost eng" href="metaphysics/">Metaphysics</a>
+      </div>
     </div>
     <img class="character" src="img/character.webp" alt="" width="1000" height="1500">
   </div>
 </header>
 
-<section id="presets" class="presets">
+<section id="projects">
   <div class="wrap">
-    <div class="phead">
-      <div class="copy">
-        <div class="eyebrow">For Cloud Models · 1.4</div>
-        <h2 class="plock"><span class="name">Worldhopper</span><span class="word"><b>PRESETS</b></span></h2>
-        <p class="lede">A modular Chat Completion preset: prose-first, adult-capable, and assembled from toggles you mix per chat. One preset for Claude, Gemini, DeepSeek, GLM, Kimi, and MiMo: a block meant for some models starts with a mark for each of them (✴️ Claude, ♊ Gemini, 🐋 DeepSeek, 🧭 GLM, 🌙 Kimi, 🌾 MiMo), so you switch on the ones with your model's mark and off the rest.</p>
-      </div>
-      <div class="pcoz"><img src="img/presets-coz.webp" alt="" width="1285" height="1284"></div>
+    <div class="eyebrow">Projects</div>
+    <h2>Pick what you need</h2>
+    <p class="lede">Everything here is free, works on its own, and can be mixed with your own setup or pulled apart if you like to tinker.</p>
+    <div class="hubgrid">
+      <a class="hubcard pre" href="cozplay/">
+        <span class="hkind">Cloud Presets</span>
+        <h3>Cozplay <small>v1</small></h3>
+        <p>Lightweight, cache-safe presets tuned separately for Claude 5.x and Gemini 4, with five play modes, five voices, and portable files for Tavo and Chub. Includes Goonplay v1 as an explicit companion preset.</p>
+        <span class="go">Open Cozplay →</span>
+      </a>
+      <a class="hubcard out" href="outrider/">
+        <span class="hkind">Local Models</span>
+        <h3>Outrider &amp; Tack <small>v2 / v1</small></h3>
+        <p>Compact roleplay presets for Gemma, Mistral, Llama, and Qwen in Text Completion or Chat Completion, paired with Tack v1 to handle templates, context sizes, and story switches from one drawer.</p>
+        <span class="go">Open Outrider →</span>
+      </a>
+      <a class="hubcard dui" href="dui/">
+        <span class="hkind">Prose Extension</span>
+        <h3>DUI <small>v5</small></h3>
+        <p>Drafting Under the Influence watches replies for repeated model habits, uses a plain-text style sheet you can edit, and rewrites only the lines you flag while keeping the rest of the reply intact.</p>
+        <span class="go">Open DUI →</span>
+      </a>
+      <a class="hubcard eng" href="metaphysics/">
+        <span class="hkind">Metaphysics</span>
+        <h3>Worldhopper Engine <small>v5</small></h3>
+        <p>Opt-in tracking and UI tools for possession, body swaps, hypnosis, mind control, and related cards, with per-character Codex modes, a Body Ledger, a Mind Book, and Stage mode.</p>
+        <span class="go">Open Metaphysics →</span>
+      </a>
     </div>
-    <p class="lede"><b>Or skip that</b> and grab your model's own preset below. Each holds only its model's blocks, samplers included, and none of them touch your connection or model.</p>
-    <div class="note" style="margin:0 0 18px"><b>New in 1.4:</b> Prose Habits in place of the banned lists, so the model gets what to write instead · people you walk away from stay behind and keep living · a who's-here line in ✚ Scene Anchor, which is now on by default · ✚ Swipe Feedback, so a swipe tries something different · ✚ OOC Memory, so standing directions stick · new options: ➃ POV: Hybrid, ✚ Dialogue Delivery, ✚ Montage, ✚ In Media Res, two Senses, and the Farce and Eerie lenses · ✚ Slutty Prose and Style Lens: Smut are now one block, ✚ Style Lens: Coz, so switch it on if you used them · and ✚ Lines & Veils is gone, so save your lists if you filled them in.</div>
-    <div class="getpreset"><a class="btn primary" href="presets/Worldhopper-1.4.json" download="Worldhopper 1.4.json">↓ Worldhopper 1.4: the flagship, every model in one</a></div>
-    <div class="grid5">
-      <div class="pcard big">
-        <h3>✴️ WH Shifter</h3>
-        <p class="for"><span>Claude Sonnet 4.6</span> · <span>Opus 4.6</span> · <span>Sonnet 5.5</span> · <span>Opus 5.5</span></p>
-        <a class="btn ghost pdl" href="presets/WH-Shifter-1.4.json" download="WH Shifter 1.4.json">↓ Download</a>
-      </div>
-      <div class="pcard big">
-        <h3>♊ WH Planeswalker</h3>
-        <p class="for"><span>Gemini 4 Argon</span> · <span>3.1 Pro Preview</span> · <span>Gemma 4 31B</span></p>
-        <a class="btn ghost pdl" href="presets/WH-Planeswalker-1.4.json" download="WH Planeswalker 1.4.json">↓ Download</a>
-      </div>
-      <div class="pcard">
-        <h3>🐋 WH Delver</h3>
-        <p class="for"><span>DeepSeek V4 Pro</span> · <span>V4.1 Flash</span></p>
-        <a class="btn ghost pdl" href="presets/WH-Delver-1.4.json" download="WH Delver 1.4.json">↓ Download</a>
-      </div>
-      <div class="pcard">
-        <h3>🧭 WH Nomad</h3>
-        <p class="for"><span>GLM 5.3</span></p>
-        <a class="btn ghost pdl" href="presets/WH-Nomad-1.4.json" download="WH Nomad 1.4.json">↓ Download</a>
-      </div>
-      <div class="pcard">
-        <h3>🌙🌾 WH Pilgrim</h3>
-        <p class="for"><span>Kimi K3</span> · <span>MiMo V2.6 Pro</span></p>
-        <a class="btn ghost pdl" href="presets/WH-Pilgrim-1.4.json" download="WH Pilgrim 1.4.json">↓ Download</a>
-      </div>
-    </div>
-    <div class="note" style="margin-top:16px"><b>Everything is explained inside</b>, in the preset's first block (✦ README, keep it off). One setting matters for every model: set Prompt Post-Processing to Semi-strict (no tools). The regex comes bundled; standalone copies are under <a href="#regex">Regex</a>.</div>
-  </div>
-</section>
-
-<section id="outrider" class="outrider">
-  <div class="wrap">
-    <div class="ohead">
-      <div class="copy">
-        <div class="eyebrow">For Local Models · 1.1</div>
-        <h2 class="olock"><span class="name">Outrider</span><span class="word"><b>PRESETS</b></span></h2>
-        <p class="lede">Roleplay presets for the models you run yourself: Gemma, Mistral, Llama, Qwen, and their finetunes, in Text Completion or Chat Completion. They're small on purpose. A local model follows a short prompt in plain sentences far more closely than a long one, so that's what it gets. Tack, the companion extension, sets them up for your model in one click.</p>
-      </div>
-      <div class="ocoz"><img src="img/outrider-coz.webp" alt="" width="864" height="1344"></div>
-    </div>
-    <div class="grid">
-      <div class="pcard">
-        <span class="tag">About 930 tokens</span>
-        <h3>Outrider</h3>
-        <p class="for">For small and mid-size models, <a href="#outrider-models">listed below</a></p>
-        <p>A short set of plain rules that small models actually follow. Outrider Mistral is the same preset at Mistral's settings, for Mistral models and their finetunes.</p>
-        <div class="pdls">
-          <a class="btn primary" href="outrider/1.1/Outrider-Text-Completion.json" download="Outrider (Text Completion).json">↓ Text Completion</a>
-          <a class="btn ghost" href="outrider/1.1/Outrider-Chat-Completion.json" download="Outrider (Chat Completion).json">↓ Chat Completion</a>
-        </div>
-      </div>
-      <div class="pcard">
-        <span class="tag">About 4,000 tokens</span>
-        <h3>Outrider Heavy</h3>
-        <p class="for">For large models, <a href="#outrider-models">listed below</a></p>
-        <p>The full rule set, compressed, for models that can carry it, at 16K context or more. It's also strong on cheaper cloud models such as DeepSeek.</p>
-        <div class="pdls">
-          <a class="btn primary" href="outrider/1.1/Outrider-Heavy-Text-Completion.json" download="Outrider Heavy (Text Completion).json">↓ Text Completion</a>
-          <a class="btn ghost" href="outrider/1.1/Outrider-Heavy-Chat-Completion.json" download="Outrider Heavy (Chat Completion).json">↓ Chat Completion</a>
-        </div>
-      </div>
-    </div>
-    <div class="chips odl">
-      <a class="chip" href="outrider/1.1/Outrider-Mistral-Text-Completion.json" download="Outrider Mistral (Text Completion).json">↓ Outrider Mistral (Text Completion)</a>
-      <a class="chip" href="outrider/Outrider-1.1.zip" download="Outrider 1.1.zip">↓ Everything in one zip</a>
-      <a class="chip" href="outrider/1.1/Outrider-Story-Switches-Quick-Reply.json" download="Outrider story switches (Quick Reply).json">↓ Story button (Quick Reply)</a>
-      <a class="chip" href="outrider/1.1/README.md" download="README.md">↓ README</a>
-    </div>
-
-    <h3 class="sub" id="tack">Tack, the companion extension</h3>
-    <p class="sub">One switch. Tack sets up Text Completion for your model in one click (templates, context size, and the Outrider preset that fits), puts the story switches on buttons, and keeps long chats fast and remembered. It works with any preset, and the presets work without it.</p>
-    <div class="install">
-      <div class="step">In SillyTavern, open <b>Extensions</b> → <b>Install extension</b>, and paste:</div>
-      <div class="urlrow"><code id="tackurl">https://github.com/Coz-rp/SillyTavern-Tack</code><button type="button" class="copybtn" data-copy="tackurl">Copy</button></div>
-      <div class="after">Then connect to your model, open the Tack drawer, and click <b>Set up</b>. Using a preset of your own? Click <b>Keep my preset</b> instead. <a href="https://github.com/Coz-rp/SillyTavern-Tack" target="_blank" rel="noopener" style="color:var(--accent)">Source and README on GitHub ↗</a></div>
-    </div>
-
-    <ul class="oticks">
-      <li>No scene header, trackers, or styled boxes.</li>
-      <li>It doesn't write for your character.</li>
-      <li>It keeps your story's point of view and tense.</li>
-      <li>Explicit wording is sent only once you go there.</li>
-      <li>Switches for reply length, view, tense, and inner thoughts.</li>
-      <li>Nothing before the chat changes, so nothing gets reread.</li>
-      <li>Bans and samplers run in KoboldCpp, at no token cost.</li>
-      <li>Thinking is off, so replies start right away.</li>
-    </ul>
-
-    <h3 class="sub" id="outrider-models">Pick your model</h3>
-    <p class="sub">With Tack, Set up picks the preset and the templates for you. Without it, use the row's preset with your model's own instruct and context templates. The card sizes are estimates.</p>
-    <div class="otable">
-      <table class="slim">
-        <thead><tr><th>Model</th><th>Card</th><th>Preset</th></tr></thead>
-        <tbody>
-          <tr><td>Gemma 4 31B</td><td>24 GB and up</td><td><b>Outrider Heavy</b></td></tr>
-          <tr><td>Gemma 4 26B-A4B</td><td>16 to 24 GB</td><td><b>Outrider Heavy</b></td></tr>
-          <tr><td>Gemma 4 12B</td><td>12 to 16 GB</td><td><b>Outrider</b></td></tr>
-          <tr><td>Gemma 4 E4B</td><td>6 to 8 GB</td><td><b>Outrider</b></td></tr>
-          <tr><td>Mistral Small 3.2 24B</td><td>16 to 24 GB</td><td><b>Outrider Mistral</b></td></tr>
-          <tr><td>Mistral Nemo 12B</td><td>8 to 12 GB</td><td><b>Outrider Mistral</b></td></tr>
-          <tr><td>Llama 3.1 8B</td><td>6 to 8 GB</td><td><b>Outrider</b></td></tr>
-          <tr><td>Qwen3.5-9B</td><td>8 to 12 GB</td><td><b>Outrider</b></td></tr>
-          <tr><td>Qwen3.8-27B</td><td>24 GB</td><td><b>Outrider</b></td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3 class="sub" style="margin-bottom:14px">Setting it up without Tack</h3>
-    <ol class="steps">
-      <li><b>Text Completion:</b> open Advanced Formatting (the A icon), click <b>Master Import</b>, and pick the preset's Text Completion file. That brings in the system prompt and the samplers together. Pick your model's instruct and context templates.</li>
-      <li><b>Chat Completion:</b> import the preset's Chat Completion file in the Chat Completion presets panel.</li>
-      <li><b>Allow the regex scripts</b> when SillyTavern asks. They turn the explicit wording on and off and run the reply checks.</li>
-      <li><b>For the story switches,</b> open Extensions → Quick Reply, import the Story button file, and add the Outrider set to your global sets. A Story button appears above the chat box.</li>
-    </ol>
-
-    <div class="note" style="margin-top:16px"><b>Coming from 1.0?</b> Tack's Setup offers <b>Update them</b>, which brings in the new version and keeps your toggles and sampler settings. Made with finetunes in mind. There are no jailbreaks, so a model that refuses something will still refuse it. One tip: put lorebook entries after the character card, or the model rereads most of the prompt every turn.</div>
-  </div>
-</section>
-
-<section id="engine" class="engine">
-  <div class="wrap">
-    <div class="ehead">
-      <div class="copy">
-        <div class="eyebrow">Extension · 2.0.1</div>
-        <h2 class="elock"><span class="name">Worldhopper</span><span class="word"><b>ENGINE</b></span></h2>
-        <p class="lede">The part a preset can't do. Tell it what kind of metaphysics a character uses, and it keeps the rules, the bodies, and the prose straight in that character's chats. It pairs with the presets above and works with any other.</p>
-      </div>
-      <div class="ecoz"><img src="img/engine-coz.webp" alt="" width="896" height="1344"></div>
-    </div>
-
-    <div class="note" style="margin:0 0 16px"><b>New in 2.0:</b> Stage mode, a new look for all of SillyTavern with a Board of who is where · World notes · card rules you set with a tap · quick actions to possess and release from the strip · one card per person, every part editable · and Test this card and Check the greetings.</div>
-
-    <div class="note" style="margin-bottom:16px"><b>Only what you're into.</b> Every mode is opt-in, picked per character, and nothing is on until you pick it. Pick Mind Control and that's all you'll get: no possession rules, no body swaps, and no boxes or cards for modes you didn't choose. Mix as many as you like, and change them any time.</div>
-
-    <div class="install">
-      <div class="step">In SillyTavern, open <b>Extensions</b> → <b>Install extension</b>, and paste:</div>
-      <div class="urlrow"><code id="repourl">https://github.com/Coz-rp/SillyTavern-Worldhopper</code><button type="button" id="copyurl">Copy</button></div>
-      <div class="after">Then open Extensions → Worldhopper Engine → Settings → Models and pick a connection profile for each job: a local or cheap, fast model, not your roleplay model. Tested on SillyTavern 1.18. <a href="https://github.com/Coz-rp/SillyTavern-Worldhopper" target="_blank" rel="noopener" style="color:var(--accent)">Source and README on GitHub ↗</a></div>
-    </div>
-
-    <div class="install" style="margin-top:16px">
-      <div class="step"><b>On Lumiverse?</b> The Engine has a Lumiverse version too (1.0.0), with the same Codex modes, Body Ledger, Mind Book, checks, and Check card; Stage mode and the rest of 2.0 are SillyTavern-only for now. In Lumiverse, open <b>Extensions</b> → <b>Add Extension</b>, paste the same URL under <b>Install from Source</b>, and set <b>Branch</b> to <b>lumiverse</b>.</div>
-      <div class="after">Then open the Worldhopper tab in the drawer → Settings → Models and pick a connection for its jobs. Installed that way, Lumiverse's Update button keeps it current. You can also download it, unzip it into Lumiverse's data/extensions folder, and press Import Local, but a copy installed that way won't update itself. <a href="https://github.com/Coz-rp/SillyTavern-Worldhopper/tree/lumiverse" target="_blank" rel="noopener" style="color:var(--accent)">Source and README on GitHub ↗</a></div>
-      <div class="cta" style="justify-content:flex-start;margin-top:12px"><a class="btn ghost" href="https://github.com/Coz-rp/SillyTavern-Worldhopper/archive/refs/heads/lumiverse.zip">↓ Download for Lumiverse</a></div>
-    </div>
-
-    <div class="note" style="margin-top:16px"><b>Keep it fast and cheap.</b> Give the Engine its own model, separate from the one you roleplay with. Its jobs are small, and the Ledger runs after every reply, so a local model (KoboldCpp, Ollama, and the like) or a cheap, fast API model (Flash, Haiku, or mini tier) does them well for next to nothing. Your big roleplay model would work too, but at big-model prices, and your next reply would wait for it.</div>
-
-    <figure class="eshot">
-      <img src="img/engine-stage.webp" alt="Stage mode on a wide screen: the Board pulled down over the top of the chat, with Sam at home and Jess, Tori, Bea, and Dev at the party, and the Body Ledger open as a sheet on the right" width="1600" height="1191" loading="lazy">
-      <figcaption>Stage mode: the Board of who is where, pulled down over the chat, and the Body Ledger as a sheet.</figcaption>
-    </figure>
-
-    <div class="grid3">
-      <div class="feat new"><h3>Stage mode</h3><p>An optional new look for all of SillyTavern. The story reads as narration with each speaker's face beside their lines, dividers keep the story's time, and a Board shows who is where. Off until you switch it on, with or without Moonlit Echoes.</p></div>
-      <div class="feat new"><h3>World notes</h3><p>Kept beside the Ledger after every reply: things that matter and who holds them, who knows what about the powers, where everyone is and what they have on, and the story's clock.</p></div>
-      <div class="feat new"><h3>Card rules</h3><p>How a card's power works, as a few taps instead of paragraphs: how the rider gets in, whether the host is awake inside, what they remember after. It can read them from the card and trim the prose they replace.</p></div>
-      <div class="feat"><h3>Codex modes</h3><p>21 modes, from possession and skinsuits to hypnosis, mind control, dolls, and time stop. Their rules switch on only in the chats that use them, from a lorebook the Engine installs and keeps updated.</p></div>
-      <div class="feat"><h3>Body Ledger</h3><p>In possession-type chats, a model you choose records after each reply who is in which body and whether you know, then feeds it back so nothing slips. Everyone gets a card, and every part of it can be edited.</p></div>
-      <div class="feat"><h3>Mind Book</h3><p>Hypnosis, mind control, and altered perception each keep their own record: trance stages, suggestions, and triggers; what a controller set in someone's will; who can't perceive whom. A trigger word you say fires on cue.</p></div>
-      <div class="feat"><h3>Strip and tabs</h3><p>Every borrowed body at a glance above the chat, with a tap to possess or release. Run several at once and the message box gets a tab per body: write in it as "I", and it's that body doing it.</p></div>
-      <div class="feat"><h3>Moment boxes</h3><p>A takeover, an absorption, someone going under, a will taking hold, time stopping: each mode's big moment gets its own styled box in the chat.</p></div>
-      <div class="feat"><h3>Card tools</h3><p><b style="color:var(--ink)">Make card</b> turns a Card Builder chat into a character, modes and all. <b style="color:var(--ink)">Check card</b> reviews any card, and can test its first replies and every greeting.</p></div>
-    </div>
-
-    <div class="note" style="margin:16px 0"><b>WH Editor 1.2.0.</b> Its own extension now, and it works with any setup: a rule pass flags stock phrases, "not X, but Y" framing, and chopped dialogue, and a cheap model rewrites only those lines. One tap brings the original back. <a href="https://github.com/Coz-rp/SillyTavern-WH-Editor" target="_blank" rel="noopener" style="color:var(--accent)">Get it on GitHub ↗</a></div>
-
-    <div class="demo" aria-label="How the strip and a possession box look in the chat">
-      <div class="cap">In the chat</div>
-      <div class="body">
-        <div class="strip">
-          <span class="chip npc"><span class="dot"></span><span><b>Dana</b><small>Marcus inside</small></span></span>
-          <span class="chip you"><span class="dot"></span><span><b>Kim</b><small>you're inside</small></span></span>
-        </div>
-        <div class="msg">
-          <div class="who">Marcus</div>
-          <p><em>Dana turns from the window, halfway through telling you about her day.</em></p>
-          <div class="possess"><p><em>Mid-word, she stops. Her eyes lose their focus for a heartbeat and her whole body gives a small jolt. Then she blinks, rolls her shoulders, and drops onto the couch beside you.</em></p><p><q>Where was I?</q> <em>she asks.</em></p></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="demo" aria-label="How your lines for several bodies, the reply, and the message box's tab per body look in the chat">
-      <div class="cap">In the chat: several bodies at once</div>
-      <div class="body">
-        <div class="msg">
-          <div class="who">Sam <span class="as">as Jess, Tori</span></div>
-          <div class="lane" style="--h:127,119,221"><span class="lane-name">Jess</span><em>leans on the bar and orders two margaritas</em></div>
-          <div class="lane" style="--h:216,90,48"><span class="lane-name">Tori</span><em>stays out on the dance floor, both hands in the air</em></div>
-        </div>
-        <div class="msg" style="margin-top:14px">
-          <div class="who">Narrator</div>
-          <p><em>The bartender sets two glasses in front of Jess and holds out the card reader. Out on the floor the song changes, and Tori's friend Bea catches her by the wrist.</em></p>
-          <p><q>You are not tapping out on me yet,</q> <em>Bea shouts over the bass.</em></p>
-        </div>
-        <div class="tabs">
-          <span class="tab">All</span>
-          <span class="tab" style="--h:29,158,117">Sam <small>(you)</small></span>
-          <span class="tab on" style="--h:127,119,221">Jess</span>
-          <span class="tab" style="--h:216,90,48">Tori</span>
-        </div>
-        <div class="box">I tip the bartender and slide a margarita over to Tori<span class="caret"></span></div>
-        <div class="foot">A tab per body on the message box, each with its own draft; Send sends them all. Bodies you give nothing stay exactly as you left them.</div>
-      </div>
-    </div>
-
-    <div class="demo" aria-label="How mind control looks in the Mind Book bar and the chat">
-      <div class="cap">In the chat: mind control</div>
-      <div class="body">
-        <div class="strip">
-          <span class="mlabel" title="Mind Book">🧠</span>
-          <span class="chip you"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .5 9.7 6.3 15.5 8 9.7 9.7 8 15.5 6.3 9.7 .5 8 6.3 6.3Z"/></svg><span><b>Vera</b><small>your control</small></span></span>
-        </div>
-        <div class="msg">
-          <div class="who">Sam</div>
-          <p><em>Across the meeting table, I catch Vera's eye and decide she wants me to have Friday off.</em></p>
-        </div>
-        <div class="msg" style="margin-top:14px">
-          <div class="who">Narrator</div>
-          <div class="ctlbox"><p><em>Vera stops halfway through the budget slide, struck by how obvious it is, and turns to you with a quick, decisive nod.</em></p></div>
-          <p><q>Before I forget: take Friday. You've earned it, and I'd rather have you rested for the launch.</q> <em>She's already typing it into her calendar, pleased with herself for thinking of it.</em></p>
-        </div>
-        <div class="foot">She wants it and argues for it in her own words, with nobody trapped inside. The Mind Book keeps what you set and any trigger you planted, and its bar above the chat shows who is under whose control.</div>
-      </div>
-    </div>
-
-    <div class="note"><b>Your chats stay yours.</b> The Engine sends chat text only to the connection profiles you pick, and there's no telemetry. <b>Optional:</b> the repo also includes a small Windows server plugin that adds <i>Shut down SillyTavern</i> to the wand menu, for switching it off from your phone. <a href="https://github.com/Coz-rp/SillyTavern-Worldhopper/tree/main/extras/wh-power" target="_blank" rel="noopener">Setup ↗</a></div>
-  </div>
-</section>
-
-<section id="builder">
-  <div class="wrap">
-    <div class="eyebrow">Card Builder · 1.1</div>
-    <h2>Metaphysics Card Builder</h2>
-    <p class="lede">A character that builds metaphysics cards with you, one piece at a time: description, first message, greetings, post-history, lorebook, and tags. Hand it a one-line hook, a full brief, or an existing card to fix.</p>
-    <div class="grid3">
-      <div class="feat"><h3>1. Import it</h3><p>Characters → Import, then pick the file. Import the WH Cardmaker preset too, and select it while you build.</p></div>
-      <div class="feat"><h3>2. Build together</h3><p>It asks only what matters, writes each piece, and waits for your edits or a "next".</p></div>
-      <div class="feat"><h3>3. Make card</h3><p>With the Engine installed, <b style="color:var(--ink)">Make card</b> in the wand menu turns the finished chat into a real character with its modes set.</p></div>
-    </div>
-    <div class="cta" style="justify-content:flex-start;margin-top:22px">
-      <a class="btn primary" href="builder/Metaphysics-Card-Builder.json" download="Metaphysics Card Builder.json">↓ Download the Card Builder</a>
-      <a class="btn ghost" href="presets/WH-Cardmaker-1.1.json" download="WH Cardmaker 1.1.json">↓ WH Cardmaker preset</a>
-    </div>
-  </div>
-</section>
-
-
-<section id="regex">
-  <div class="wrap">
-    <div class="eyebrow">Regex</div>
-    <h2>Regex, on its own</h2>
-    <p class="lede">You normally need none of this: the presets carry their regex, and the Engine installs its own. If styled texts or possession boxes don't show up, import these under Extensions → Regex → Import. Importing a script you already have does no harm.</p>
-    <div class="grid">
-      <div class="pcard">
-        <span class="tag">37 scripts</span>
-        <h3>Preset pack</h3>
-        <p>Tag cleanup, tracker pruning, the scene clock, the folded plan, and the styling for in-world texts, computer screens, emails, posts, papers, signs, and notes.</p>
-        <a class="dlbtn" href="regex/WH-regex-pack-presets.json" download="WH regex pack (presets).json">↓ Download pack</a>
-      </div>
-      <div class="pcard">
-        <span class="tag gem">6 scripts</span>
-        <h3>Engine pack</h3>
-        <p>The possession and release boxes, and the cleanup for a marker left unclosed.</p>
-        <a class="dlbtn" href="regex/WH-regex-pack-engine.json" download="WH regex pack (engine).json">↓ Download pack</a>
-      </div>
-    </div>
-    <details class="more">
-      <summary>Or one script at a time</summary>
-      <div class="chips">
-          <a class="chip" href="regex/individual/WH-Body-lines.json" download="WH - Body lines.json">WH - Body lines</a>
-          <a class="chip" href="regex/individual/WH-Caught-Line.json" download="WH - Caught Line.json">WH - Caught Line</a>
-          <a class="chip" href="regex/individual/WH-Dialogue.json" download="WH - Dialogue.json">WH - Dialogue</a>
-          <a class="chip" href="regex/individual/WH-Dialogue-Flat.json" download="WH - Dialogue Flat.json">WH - Dialogue Flat</a>
-          <a class="chip" href="regex/individual/WH-Dialogue-Hush.json" download="WH - Dialogue Hush.json">WH - Dialogue Hush</a>
-          <a class="chip" href="regex/individual/WH-Dialogue-Shaky.json" download="WH - Dialogue Shaky.json">WH - Dialogue Shaky</a>
-          <a class="chip" href="regex/individual/WH-Dialogue-Shout.json" download="WH - Dialogue Shout.json">WH - Dialogue Shout</a>
-          <a class="chip" href="regex/individual/WH-Dialogue-prompt.json" download="WH - Dialogue prompt.json">WH - Dialogue prompt</a>
-          <a class="chip" href="regex/individual/WH-Diegetic-Document.json" download="WH - Diegetic Document.json">WH - Diegetic Document</a>
-          <a class="chip" href="regex/individual/WH-Diegetic-Email.json" download="WH - Diegetic Email.json">WH - Diegetic Email</a>
-          <a class="chip" href="regex/individual/WH-Diegetic-Mac.json" download="WH - Diegetic Mac.json">WH - Diegetic Mac</a>
-          <a class="chip" href="regex/individual/WH-Diegetic-News.json" download="WH - Diegetic News.json">WH - Diegetic News</a>
-          <a class="chip" href="regex/individual/WH-Diegetic-Note.json" download="WH - Diegetic Note.json">WH - Diegetic Note</a>
-          <a class="chip" href="regex/individual/WH-Diegetic-Post.json" download="WH - Diegetic Post.json">WH - Diegetic Post</a>
-          <a class="chip" href="regex/individual/WH-Diegetic-Receipt.json" download="WH - Diegetic Receipt.json">WH - Diegetic Receipt</a>
-          <a class="chip" href="regex/individual/WH-Diegetic-Screen.json" download="WH - Diegetic Screen.json">WH - Diegetic Screen</a>
-          <a class="chip" href="regex/individual/WH-Diegetic-Sign.json" download="WH - Diegetic Sign.json">WH - Diegetic Sign</a>
-          <a class="chip" href="regex/individual/WH-Diegetic-Terminal.json" download="WH - Diegetic Terminal.json">WH - Diegetic Terminal</a>
-          <a class="chip" href="regex/individual/WH-Diegetic-Text.json" download="WH - Diegetic Text.json">WH - Diegetic Text</a>
-          <a class="chip" href="regex/individual/WH-Diegetic-Windows.json" download="WH - Diegetic Windows.json">WH - Diegetic Windows</a>
-          <a class="chip" href="regex/individual/WH-Ending-Flag.json" download="WH - Ending Flag.json">WH - Ending Flag</a>
-          <a class="chip" href="regex/individual/WH-Interruption-Flag.json" download="WH - Interruption Flag.json">WH - Interruption Flag</a>
-          <a class="chip" href="regex/individual/WH-Moments.json" download="WH - Moments.json">WH - Moments</a>
-          <a class="chip" href="regex/individual/WH-Name-Flag.json" download="WH - Name Flag.json">WH - Name Flag</a>
-          <a class="chip" href="regex/individual/WH-OOC-Clear.json" download="WH - OOC Clear.json">WH - OOC Clear</a>
-          <a class="chip" href="regex/individual/WH-OOC-Memory.json" download="WH - OOC Memory.json">WH - OOC Memory</a>
-          <a class="chip" href="regex/individual/WH-Place.json" download="WH - Place.json">WH - Place</a>
-          <a class="chip" href="regex/individual/WH-Plan.json" download="WH - Plan.json">WH - Plan</a>
-          <a class="chip" href="regex/individual/WH-Plan-prompt.json" download="WH - Plan prompt.json">WH - Plan prompt</a>
-          <a class="chip" href="regex/individual/WH-Plan-streaming.json" download="WH - Plan streaming.json">WH - Plan streaming</a>
-          <a class="chip" href="regex/individual/WH-Possession.json" download="WH - Possession.json">WH - Possession</a>
-          <a class="chip" href="regex/individual/WH-Prune-Old-Trackers.json" download="WH - Prune Old Trackers.json">WH - Prune Old Trackers</a>
-          <a class="chip" href="regex/individual/WH-Release.json" download="WH - Release.json">WH - Release</a>
-          <a class="chip" href="regex/individual/WH-Remember-Attempt.json" download="WH - Remember Attempt.json">WH - Remember Attempt</a>
-          <a class="chip" href="regex/individual/WH-Reply-Flags-clear.json" download="WH - Reply Flags clear.json">WH - Reply Flags clear</a>
-          <a class="chip" href="regex/individual/WH-Scene-Anchor.json" download="WH - Scene Anchor.json">WH - Scene Anchor</a>
-          <a class="chip" href="regex/individual/WH-Scene-Check.json" download="WH - Scene Check.json">WH - Scene Check</a>
-          <a class="chip" href="regex/individual/WH-Scene-Check-prompt.json" download="WH - Scene Check prompt.json">WH - Scene Check prompt</a>
-          <a class="chip" href="regex/individual/WH-Stock-Phrase-Flag.json" download="WH - Stock Phrase Flag.json">WH - Stock Phrase Flag</a>
-          <a class="chip" href="regex/individual/WH-Stray-markers.json" download="WH - Stray markers.json">WH - Stray markers</a>
-          <a class="chip" href="regex/individual/WH-Tag-Janitor.json" download="WH - Tag Janitor.json">WH - Tag Janitor</a>
-          <a class="chip" href="regex/individual/WH-Text-In.json" download="WH - Text In.json">WH - Text In</a>
-          <a class="chip" href="regex/individual/WH-Text-Out.json" download="WH - Text Out.json">WH - Text Out</a>
-      </div>
-    </details>
-  </div>
-</section>
-
-<section id="setup">
-  <div class="wrap">
-    <div class="eyebrow">Setup</div>
-    <h2>Getting set up</h2>
-    <p class="lede">Five minutes, start to finish. You'll need SillyTavern connected to a Chat Completion source (Anthropic, OpenRouter, NanoGPT, Google AI Studio, and the like).</p>
-    <ol class="steps">
-      <li><b>Import a preset.</b> Open AI Response Configuration (the sliders icon), choose Import, and pick the file. When SillyTavern asks whether to allow the preset's regex, allow it. Pick your model as usual; the preset won't change it. In the connection settings, set Prompt Post-Processing to <b>Semi-strict (no tools)</b>.</li>
-      <li><b>Install the Engine.</b> Extensions → Install extension, paste <code>https://github.com/Coz-rp/SillyTavern-Worldhopper</code>. Then, under its Settings → Models, give it its own model, separate from your roleplay one: a local model or a cheap, fast API model keeps everything quick and costs next to nothing.</li>
-      <li><b>Pick a character's modes.</b> Open a character and tap the pen under Modes, or let the wand suggest some. Every section of the Engine's panel has a (?) that explains it in a few lines.</li>
-      <li><b>Optional: the Card Builder.</b> Import it, build a card with it, then use Make card from the wand menu.</li>
-    </ol>
+    <div class="note"><b>Looking for older Worldhopper downloads?</b> Worldhopper Presets 1.4, Metaphysics Card Builder 1.1, WH Editor v3, and the standalone Worldhopper regex packs have been moved to the <a href="archive/">Archive</a> so existing links keep working.</div>
   </div>
 </section>
 
@@ -737,33 +103,32 @@
   <div class="wrap">
     <div class="eyebrow">About</div>
     <h2>Hey, I'm Coz</h2>
-    <p>I write metaphysics bots: possession, mind control, and every other way a body or a mind can change hands. I kept spending more time fixing how models handled them than writing the bots themselves, so I built Worldhopper to do the fixing. It's free, and you're welcome to pull it apart and make it your own.</p>
-    <p style="margin-top:16px">Fair warning: this is adult fiction about control, so consent on the page gets bent and broken. Every mode is opt-in, though, so you only ever get what you've chosen.</p>
-    <p style="margin-top:16px">My bots are on Chub and Botbooru. If there's a character you want and nobody's made it yet, send me a request.</p>
-    <div class="cta" style="justify-content:flex-start;margin-top:18px">
+    <p>I build SillyTavern presets and extensions around things that actually bugged me while roleplaying: oversized prompts that make models stiffer, local setups that take ten menus to configure, and prose habits that creep back into long chats. Most of it gets tested blind before I share it, and everything here is free to use or pick apart for your own setup.</p>
+    <p style="margin-top:16px">I also make adult character cards focused on possession, mind control, and transformation, which you can find on Chub and Botbooru. If there is a character you have been looking for, send a request through the form below.</p>
+    <div class="cta" style="justify-content:flex-start;margin-top:20px">
       <a class="btn ghost" href="https://chub.ai/users/Cozpo" target="_blank" rel="noopener">Chub ↗</a>
       <a class="btn ghost" href="https://botbooru.com/profile/18450" target="_blank" rel="noopener">Botbooru ↗</a>
       <a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLScTdP0ukeJBbwl3_IZEEibZaoJIrZbkSu1InzZ1eL4hBVHBGw/viewform" target="_blank" rel="noopener">Request a bot ↗</a>
     </div>
   </div>
 </section>
-
 <footer>
   <div class="wrap">
     <div class="badge18">18+ · Mature content</div>
-    <div>Made by Coz · Hosted on GitHub Pages · <a href="https://github.com/Coz-rp">GitHub</a> · <a href="https://github.com/Coz-rp/SillyTavern-Worldhopper">Worldhopper Engine</a></div>
+    <div>Made by Coz · Hosted on GitHub Pages · <a href="https://github.com/Coz-rp" target="_blank" rel="noopener">GitHub</a></div>
   </div>
 </footer>
-
+<script src="assets/site.js"></script>
 <script>
-  // every Copy button copies the address beside it (#copyurl is the Engine's, .copybtn names its code by data-copy)
-  document.querySelectorAll('#copyurl, .copybtn').forEach(btn => btn.addEventListener('click', async function () {
-    const code = document.getElementById(this.dataset.copy || 'repourl');
-    try { await navigator.clipboard.writeText(code.textContent); }
-    catch { const r = document.createRange(); r.selectNodeContents(code); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
-    this.textContent = 'Copied';
-    setTimeout(() => { this.textContent = 'Copy'; }, 1600);
-  }));
+  (function () {
+    const h = location.hash;
+    if (h === '#outrider' || h === '#outrider-models') location.replace('outrider/' + (h === '#outrider-models' ? h : ''));
+    else if (h === '#tack') location.replace('outrider/#tack');
+    else if (h === '#engine') location.replace('metaphysics/');
+    else if (h === '#presets') location.replace('archive/#presets');
+    else if (h === '#builder') location.replace('archive/#builder');
+    else if (h === '#regex') location.replace('archive/#regex');
+  })();
 </script>
 </body>
 </html>
