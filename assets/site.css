@@ -392,14 +392,24 @@ section .lede b{color:var(--ink);font-weight:600}
 
 /* Goonplay open crimson band */
 section.goonplay{
-  padding:72px 0;border-top:1px solid rgba(var(--rose-rgb),.22);
+  padding:68px 0 76px;border-top:1px solid rgba(var(--rose-rgb),.22);
   background:radial-gradient(760px 460px at 84% 20%,rgba(255,45,120,.14),transparent 68%),#10070c;
 }
 .goonplay .eyebrow{color:var(--rose)}
-.goonplay-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:48px;align-items:start;margin-top:18px}
-.goonplay-grid p{color:var(--mut);font-size:.96rem;line-height:1.68}
-.goonplay-settings h3{font-size:.92rem;text-transform:uppercase;letter-spacing:.12em;color:var(--rose);margin-bottom:10px}
-@media(max-width:760px){.goonplay-grid{grid-template-columns:1fr;gap:28px}}
+.goonplay-head{display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:40px;align-items:center}
+.goonplay-head.no-art{grid-template-columns:1fr}
+.goonplay-copy{max-width:650px}
+.goonplay-copy .lede{margin-bottom:14px}
+.goonplay-copy p.detail{color:var(--mut);font-size:.96rem;line-height:1.68;margin:0}
+.goonplay-copy .cta{justify-content:flex-start;margin-top:26px}
+.goonplay-art{display:flex;justify-content:center;align-items:flex-end;filter:drop-shadow(0 0 26px rgba(var(--rose-rgb),.22))}
+.goonplay-art img{
+  display:block;width:auto;max-width:100%;max-height:380px;height:auto;
+  -webkit-mask:linear-gradient(to top,transparent 0%,#000 10%);
+  mask:linear-gradient(to top,transparent 0%,#000 10%);
+}
+.goonplay .aside{margin-top:32px;border-left-color:rgba(var(--rose-rgb),.65)}
+@media(max-width:860px){.goonplay-head{grid-template-columns:1fr}.goonplay-art{display:none}}
 
 /* Outrider open checklist & hairline table */
 .oticks{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:11px 40px;margin:28px 0 0;color:var(--mut);font-size:.94rem}
