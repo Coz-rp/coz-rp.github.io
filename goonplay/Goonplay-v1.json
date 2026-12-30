@@ -8,7 +8,7 @@
   "min_p": 0,
   "repetition_penalty": 1,
   "openai_max_context": 200000,
-  "openai_max_tokens": 16384,
+  "openai_max_tokens": 8192,
   "max_context_unlocked": true,
   "names_behavior": 0,
   "send_if_empty": "",
@@ -55,7 +55,7 @@
       "injection_depth": 4,
       "injection_order": 100,
       "injection_trigger": [],
-      "content": "{{//\ngoonplay v1 by Coz\nZero-toggle, all-prose, unapologetically sleazy doujinshi & hentai preset for Claude 5.x and Gemini 4.\n\nzero toggles. everything is already turned on.\nleave this block OFF, click Allow on the bundled regex scripts, and send a message.\n\nworks as one unified pure-prose preset on both Claude 5.x and Gemini 4.\nkeep Max Response Tokens at 16384 (especially on Fable 5.2, Gemini 4 Carbon, and Neon), keep temperature at 1 and penalties at 0.\non Claude over OpenRouter or third-party routers, set Prompt Post-Processing to Semi-strict (no tools).\n\nwhat is baked in automatically:\none pure chat-window prose prompt plus a sleazy adult doujin cold sample\nauto-loading filthy hentai hot sample at depth 0 once things heat up\nsleazy rng spice at depth 0 (50 percent calm, 50 percent doujin curveballs, zero fake interruptions)\nway-forward swipe recovery on swipe/regen (stops refusals, hedging, and fade-to-black)\n0-token-when-clean reactive slop catcher (fake texts/knocks and ai cliches)\nno tracker, no toggles, no bullets, no xml tags\n}}"
+      "content": "{{//\ngoonplay v1 by Coz\nZero-toggle, all-prose, unapologetically sleazy doujinshi & hentai preset for Claude 5.x and Gemini 4.\n\nzero toggles. everything is already turned on.\nleave this block OFF, click Allow on the bundled regex scripts, and send a message.\n\nworks as one unified pure-prose preset on both Claude 5.x and Gemini 4.\nkeep Max Response Tokens at 8192 (bump to 16384 only if using High reasoning on Fable 5.2, Gemini 4 Carbon, or Neon), keep temperature at 1 and penalties at 0.\non Claude over OpenRouter or third-party routers, set Prompt Post-Processing to Semi-strict (no tools).\n\nwhat is baked in automatically:\none pure chat-window prose prompt plus a sleazy adult doujin cold sample\nauto-loading filthy hentai hot sample at depth 0 once things heat up\nsleazy rng spice at depth 0 (50 percent calm, 50 percent doujin curveballs, zero fake interruptions)\nway-forward swipe recovery on swipe/regen (stops refusals, hedging, and fade-to-black)\n0-token-when-clean reactive slop catcher (fake texts/knocks and ai cliches)\nno tracker, no toggles, no bullets, no xml tags\n}}"
     },
     {
       "identifier": "gp-main",

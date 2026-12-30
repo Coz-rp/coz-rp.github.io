@@ -5,7 +5,7 @@ Setup (15 seconds):
 1. Paste the PRE-HISTORY section below into your Pre-History / System Prompt field.
 2. Paste the POST-HISTORY section below into your Post-History / Depth-0 field.
 3. Leave V2 Spec OFF if you do not want a card's own system prompt to overwrite this.
-- Keep Max Response Tokens at 16384. Gemini 4 Carbon and Neon share that cap between internal thinking and visible output, so lower limits cause blank or cut-off replies.
+- Keep Max Response Tokens at 8192 (or bump to 16384 if using High reasoning or Chapter mode on Gemini 4 Carbon or Neon, since thinking tokens share that cap).
 - Leave samplers and penalties untouched at defaults. Gemini 4 ignores or rejects custom penalties and lowered temperature; control depth with Reasoning Effort (Low for brisk, affordable RP; Medium for layered scenes).
 - On Hydrogen, turning on Scene Tracker (invisible) keeps room layout, active cast, and open threads solid across long scenes.
 

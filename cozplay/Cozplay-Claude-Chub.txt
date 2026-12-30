@@ -8,7 +8,7 @@ Setup (15 seconds):
 - On OpenRouter or other third-party routers, set Prompt Post-Processing to Semi-strict (no tools) so depth-0 instructions are respected (especially on Sonnet).
 - Keep OpenRouter middle-out OFF and cachingAtDepth at 2 so Anthropic's 5-minute prompt cache stays intact.
 - Leave Reasoning Effort at Low or Medium (Adaptive Thinking). Never use assistant prefills or ask for manual <think> tags.
-- Keep Max Response Tokens at 16384, especially on Fable 5.2 (which burns about 1,000+ thinking tokens even at Low effort, so smaller caps return blank or cut-off replies).
+- Keep Max Response Tokens at 8192 (or bump to 16384 if using High reasoning or Chapter mode on Fable 5.2, since thinking tokens share that cap).
 
 ============================================================
 PRE-HISTORY (default: Living World + Natural)

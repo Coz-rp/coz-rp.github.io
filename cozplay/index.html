@@ -113,7 +113,7 @@
     <ol class="num-steps">
       <li data-step="01"><div><b>Import the preset.</b> Open AI Response Configuration in SillyTavern or Wyrd, choose Import Preset, and select the Claude v1 or Gemini v1 file.</div></li>
       <li data-step="02"><div><b>Allow the regex scripts.</b> When prompted, approve the 10 bundled scripts, or import the standalone pack under Extensions → Regex if your client skips them.</div></li>
-      <li data-step="03"><div><b>Check your response limit and router settings.</b> Keep Max Response Tokens at <b>16384</b> on Gemini 4 and Fable 5.2 because thinking tokens share that cap. On Claude over OpenRouter or other third-party routers, set Prompt Post-Processing to <b>Semi-strict (no tools)</b>.</div></li>
+      <li data-step="03"><div><b>Check your response limit and router settings.</b> Keep Max Response Tokens at <b>8192</b> (or <b>16384</b> if using High reasoning or Chapter mode on Gemini 4 or Fable 5.2, since thinking tokens share that cap). On Claude over OpenRouter or other third-party routers, set Prompt Post-Processing to <b>Semi-strict (no tools)</b>.</div></li>
       <li data-step="04"><div><b>Send a message.</b> Living World and Natural are already switched on out of the box, and the README block inside the preset stays off so it uses zero tokens.</div></li>
     </ol>
     <div class="aside"><b>Updating tip:</b> After replacing a preset JSON file on disk, switch to a different preset and back in the dropdown rather than clicking Update Preset. Every Cozplay build is generated from a strict non-connection allowlist, so importing one never touches your API key, URL, or model selection.</div>
@@ -135,7 +135,7 @@
       </div>
       <div class="goonplay-art"><img src="../img/slime-coz.webp" alt="" width="896" height="1373"></div>
     </div>
-    <div class="aside"><b>Recommended settings:</b> Leave temperature at 1, top P at 1, and penalties at 0. Set Max Response Tokens to 16384 for Fable 5.2, Gemini 4 Carbon, and Neon, and keep Prompt Post-Processing on Semi-strict (no tools) when using Claude over OpenRouter.</div>
+    <div class="aside"><b>Recommended settings:</b> Leave temperature at 1, top P at 1, and penalties at 0. Keep Max Response Tokens at 8192 (or 16384 on High reasoning for Fable 5.2, Gemini 4 Carbon, and Neon), and set Prompt Post-Processing to Semi-strict (no tools) when using Claude over OpenRouter.</div>
   </div>
 </section>
 </main>
