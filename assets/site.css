@@ -206,9 +206,9 @@ section .lede b{color:var(--ink);font-weight:600}
 /* home editorial directory rows (with center mascot chibis!) */
 .dir-list{margin-top:8px}
 .dir-row{
-  position:relative; display:grid; grid-template-columns:220px 88px minmax(0,1fr) 38px;
+  position:relative; display:grid; grid-template-columns:220px 144px minmax(0,1fr) 38px;
   column-gap:24px; align-items:center;
-  padding:20px 12px;
+  padding:18px 12px;
   transition:background .22s var(--ease), padding-left .22s var(--ease);
 }
 .dir-row + .dir-row{border-top:1px solid var(--line-soft)}
@@ -217,8 +217,8 @@ section .lede b{color:var(--ink);font-weight:600}
 .dir-row .dkind{font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
 .dir-row .dtitle{font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700;letter-spacing:-.025em;line-height:1.15;color:var(--ink)}
 .dir-row .dver{font-size:.8rem;font-weight:500;color:var(--dim)}
-.dir-row .dchibi{width:84px;height:84px;display:flex;align-items:center;justify-content:center;flex:none}
-.dir-row .dchibi img{width:80px;height:80px;object-fit:contain;display:block;transition:transform .24s var(--ease),filter .24s var(--ease)}
+.dir-row .dchibi{width:140px;height:140px;display:flex;align-items:center;justify-content:center;flex:none}
+.dir-row .dchibi img{width:136px;height:136px;object-fit:contain;display:block;transition:transform .24s var(--ease),filter .24s var(--ease)}
 .dir-row:hover .dchibi img{transform:translateY(-4px) scale(1.07)}
 .dir-row.pre .dchibi img{filter:drop-shadow(0 6px 14px rgba(var(--pk-rgb),.22))}
 .dir-row.out .dchibi img{filter:drop-shadow(0 6px 14px rgba(var(--gr-rgb),.22))}
@@ -237,10 +237,10 @@ section .lede b{color:var(--ink);font-weight:600}
 .dir-row.dui .dkind{color:var(--teal)} .dir-row.dui:hover{background:linear-gradient(90deg,rgba(var(--teal-rgb),.07),transparent 70%)} .dir-row.dui:hover .darrow{border-color:rgba(var(--teal-rgb),.55);color:var(--teal)}
 .dir-row.eng .dkind{color:var(--amber)} .dir-row.eng:hover{background:linear-gradient(90deg,rgba(var(--amber-rgb),.07),transparent 70%)} .dir-row.eng:hover .darrow{border-color:rgba(var(--amber-rgb),.55);color:var(--amber)}
 @media(max-width:780px){
-  .dir-row{grid-template-columns:64px minmax(0,1fr) 34px;column-gap:14px;row-gap:8px;padding:20px 4px}
+  .dir-row{grid-template-columns:96px minmax(0,1fr) 34px;column-gap:14px;row-gap:8px;padding:20px 4px}
   .dir-row:hover{padding-left:6px}
-  .dir-row .dchibi{grid-column:1;grid-row:1 / 3;width:62px;height:62px;align-self:center}
-  .dir-row .dchibi img{width:60px;height:60px}
+  .dir-row .dchibi{grid-column:1;grid-row:1 / 3;width:94px;height:94px;align-self:center}
+  .dir-row .dchibi img{width:92px;height:92px}
   .dir-row .dmeta{grid-column:2;grid-row:1}
   .dir-row p{grid-column:2;grid-row:2}
   .dir-row .darrow{grid-column:3;grid-row:1 / 3}
