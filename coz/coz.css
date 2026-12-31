@@ -120,7 +120,12 @@ body.page-coz ::selection { background: #ff3ea5; color: #fff; }
 .coz-wrap {
   max-width: 1060px;
   margin: 0 auto;
-  padding: 36px 24px 68px;
+  padding: 28px 24px 52px;
+}
+
+body.page-coz section {
+  padding: 0;
+  border-top: none;
 }
 
 /* 2-column Hero (left cover + downloads, right CO Z takeover) */
@@ -437,7 +442,7 @@ body.page-coz ::selection { background: #ff3ea5; color: #fff; }
 /* Tilted Common Sense Override Tape */
 .coz-tape {
   overflow: hidden;
-  margin: 26px -6px 38px;
+  margin: 20px -6px 28px;
   padding: 8px 14px;
   background: linear-gradient(90deg, rgba(255, 62, 165, .22), rgba(46, 242, 255, .2), rgba(107, 255, 212, .18));
   border-top: 2px solid rgba(46, 242, 255, .55);
@@ -467,7 +472,7 @@ body.page-coz ::selection { background: #ff3ea5; color: #fff; }
   flex-wrap: wrap;
   gap: 24px 32px;
   align-items: center;
-  margin: 0 0 44px;
+  margin: 0 0 24px;
 }
 
 .coz-powers-copy {
@@ -548,7 +553,7 @@ body.page-coz ::selection { background: #ff3ea5; color: #fff; }
 
 /* The Ghost Charm (with hanging chibi behind the tilted pink bar) */
 .coz-charm {
-  margin: 14px 0 38px;
+  margin: 8px 0 12px;
   position: relative;
 }
 
@@ -578,8 +583,8 @@ body.page-coz ::selection { background: #ff3ea5; color: #fff; }
 
 .coz-charm-stage {
   position: relative;
-  min-height: 215px;
-  margin: 16px 0 0;
+  min-height: 178px;
+  margin: 14px 0 0;
 }
 
 .coz-charm-bar {
@@ -611,7 +616,7 @@ body.page-coz ::selection { background: #ff3ea5; color: #fff; }
   margin: 0;
   max-width: calc(100% - 175px);
   min-width: 240px;
-  padding-bottom: 64px;
+  padding-bottom: 16px;
   font-size: 1.05rem;
   line-height: 1.68;
   color: rgba(247, 242, 251, .92);
@@ -626,7 +631,7 @@ body.page-coz ::selection { background: #ff3ea5; color: #fff; }
   flex-wrap: wrap;
   align-items: flex-end;
   gap: 14px 24px;
-  margin: 28px 0 14px;
+  margin: 10px 0 14px;
   position: relative;
 }
 
@@ -1000,7 +1005,7 @@ body.page-coz ::selection { background: #ff3ea5; color: #fff; }
   }
 
   .coz-charm-stage {
-    min-height: 175px;
+    min-height: 138px;
   }
 
   .coz-hang {
@@ -1013,7 +1018,7 @@ body.page-coz ::selection { background: #ff3ea5; color: #fff; }
   .coz-charm-copy {
     max-width: calc(100% - 114px);
     min-width: 0;
-    padding-bottom: 36px;
+    padding-bottom: 16px;
     font-size: .96rem;
   }
 
