@@ -87,7 +87,7 @@ nav{
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:20px}
 .brand{font-size:1.12rem;display:flex;align-items:center;gap:9px;flex:none}
 .brand span{background:var(--grad2);-webkit-background-clip:text;background-clip:text;color:transparent}
-.brand .mark{width:18px;height:18px;flex:none;animation:spin 24s linear infinite}
+.brand .mark{width:20px;height:20px;flex:none;animation:spin 24s linear infinite}
 .navlinks{display:flex;gap:22px;font-size:.88rem;font-weight:500;color:var(--mut);overflow-x:auto;scrollbar-width:none;white-space:nowrap}
 .navlinks::-webkit-scrollbar{display:none}
 .navlinks a{position:relative;padding:6px 0;transition:color .18s var(--ease)}
