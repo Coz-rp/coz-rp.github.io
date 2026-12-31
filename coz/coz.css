@@ -1,0 +1,1036 @@
+/* Coz Character Card: full-page takeover styled to match her Chub page */
+
+html:has(body.page-coz),
+body.page-coz {
+  background: #08050d;
+  color: #f7f2fb;
+  font-family: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  overflow-x: clip;
+}
+
+body.page-coz {
+  position: relative;
+  background-image: none;
+  overflow-x: clip;
+}
+
+body.page-coz::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(255, 62, 165, .24) 0%, transparent 46%),
+    radial-gradient(ellipse at 90% 14%, rgba(46, 242, 255, .20) 0%, transparent 44%),
+    radial-gradient(ellipse at 52% 96%, rgba(107, 255, 212, .14) 0%, transparent 52%),
+    radial-gradient(ellipse at 80% 68%, rgba(164, 76, 255, .16) 0%, transparent 50%),
+    linear-gradient(175deg, #09060f 0%, #11081b 52%, #08050e 100%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+body.page-coz nav {
+  background: rgba(9, 6, 15, .82);
+  border-bottom: 1px solid rgba(255, 62, 165, .58);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+}
+
+body.page-coz footer {
+  border-top: 1px solid rgba(255, 62, 165, .22);
+  background: rgba(8, 5, 13, .45);
+}
+
+html:has(body.page-coz)::-webkit-scrollbar { width: 10px; height: 10px; }
+html:has(body.page-coz)::-webkit-scrollbar-track { background: #08050d; }
+html:has(body.page-coz)::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #2ef2ff, #ff3ea5, #6bffd4);
+  border-radius: 6px;
+}
+body.page-coz ::selection { background: #ff3ea5; color: #fff; }
+
+/* Keyframes matching the Chub takeover */
+@keyframes cozNeon {
+  0%, 100% {
+    box-shadow:
+      0 0 0 2px #ffd1eb,
+      0 0 0 4px #ff3ea5,
+      0 0 18px 4px rgba(255, 62, 165, .88),
+      0 0 44px 8px rgba(46, 242, 255, .35);
+  }
+  50% {
+    box-shadow:
+      0 0 0 2px #d0fbff,
+      0 0 0 4px #2ef2ff,
+      0 0 22px 5px rgba(46, 242, 255, .85),
+      0 0 54px 12px rgba(255, 62, 165, .48);
+  }
+}
+
+@keyframes cozPush {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  45% { transform: translateX(6px) rotate(1.4deg); }
+  65% { transform: translateX(3px) rotate(0.7deg); }
+}
+
+@keyframes cozZShove {
+  0%, 100% { transform: rotate(12deg) translate(0, 2px); }
+  45% { transform: rotate(17deg) translate(7px, 4px); }
+  65% { transform: rotate(14deg) translate(4px, 3px); }
+}
+
+@keyframes cozPeek {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  50% { transform: translateX(4px) rotate(1.6deg); }
+}
+
+@keyframes cozSwing {
+  0%, 100% { transform: rotate(-2.5deg); }
+  50% { transform: rotate(2.8deg); }
+}
+
+@keyframes cozSitBob {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(2px); }
+}
+
+@keyframes cozHopFloat {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-7px) rotate(0.8deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coz-cover-wrap,
+  .coz-push,
+  .coz-z,
+  .coz-peek,
+  .coz-hang,
+  .coz-sit,
+  .coz-hop-img {
+    animation: none !important;
+  }
+}
+
+/* Main wrapper */
+.coz-main {
+  overflow-x: clip;
+  font-size: 16.5px;
+  line-height: 1.62;
+}
+
+.coz-wrap {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 36px 24px 68px;
+}
+
+/* 2-column Hero (left cover + downloads, right CO Z takeover) */
+.coz-hero {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 28px 42px;
+  align-items: start;
+  margin-bottom: 18px;
+}
+
+.coz-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.coz-cover-wrap {
+  position: relative;
+  border-radius: 12px;
+  box-shadow:
+    0 0 0 2px #ffd1eb,
+    0 0 0 4px #ff3ea5,
+    0 0 18px 4px rgba(255, 62, 165, .88),
+    0 0 44px 8px rgba(46, 242, 255, .35);
+  animation: cozNeon 4.2s ease-in-out infinite;
+}
+
+.coz-cover-wrap img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.coz-cover-wrap::after {
+  content: "DO NOT TOUCH CHOKER";
+  position: absolute;
+  right: -12px;
+  bottom: 10px;
+  padding: 5px 10px 4px;
+  background: #ff3ea5;
+  color: #09060f;
+  font-family: 'Permanent Marker', 'Anton', sans-serif;
+  font-size: 11px;
+  letter-spacing: .04em;
+  line-height: 1;
+  border: 2px solid #09060f;
+  border-radius: 4px;
+  box-shadow: 3px 3px 0 #09060f, 0 0 14px rgba(255, 62, 165, .7);
+  transform: rotate(-5deg);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.coz-dl-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.coz-btn-primary,
+.coz-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 999px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: .92rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: transform .16s ease, filter .16s ease, background .16s ease, border-color .16s ease;
+  cursor: pointer;
+}
+
+.coz-btn-primary {
+  width: 100%;
+  padding: 12px 18px;
+  background: linear-gradient(120deg, #ff3ea5, #a44cff 55%, #2ef2ff);
+  color: #09060f;
+  border: none;
+  box-shadow: 0 0 22px -4px rgba(255, 62, 165, .78);
+}
+
+.coz-btn-primary:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.coz-btn-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.coz-btn-ghost {
+  padding: 9px 12px;
+  background: rgba(9, 6, 15, .72);
+  border: 1px solid rgba(46, 242, 255, .68);
+  color: #9ff9ff;
+  font-size: .86rem;
+  font-weight: 600;
+}
+
+.coz-btn-ghost:hover {
+  background: rgba(46, 242, 255, .12);
+  border-color: #2ef2ff;
+  color: #d8fcff;
+  transform: translateY(-1px);
+}
+
+.coz-specs {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  color: rgba(247, 242, 251, .66);
+  text-align: center;
+}
+
+/* Right hero column */
+.coz-intro {
+  min-width: 0;
+  padding-top: 2px;
+}
+
+.coz-tagline {
+  margin: 0 0 10px;
+  font-size: .96rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: rgba(247, 242, 251, .8);
+}
+
+.coz-title-row {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: nowrap;
+  gap: 0;
+  line-height: 1;
+  margin: 6px 0 8px;
+}
+
+.coz-co,
+.coz-z {
+  font-family: 'Anton', Impact, sans-serif;
+  font-size: clamp(4.2rem, 8.2vw, 6.8rem);
+  line-height: .84;
+  text-transform: uppercase;
+}
+
+.coz-co {
+  letter-spacing: .02em;
+  background: linear-gradient(100deg, #ffffff 8%, #ffd0eb 42%, #ff3ea5 96%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(4px 4px 0 #09060f) drop-shadow(0 0 18px rgba(255, 62, 165, .36));
+}
+
+.coz-push {
+  flex: 0 0 auto;
+  width: clamp(84px, 9.2vw, 116px);
+  height: auto;
+  max-height: none;
+  display: block;
+  margin: 0 -23px -4px -3px;
+  position: relative;
+  z-index: 4;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .88)) drop-shadow(0 0 10px rgba(46, 242, 255, .32));
+  animation: cozPush 3.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.coz-z {
+  display: inline-block;
+  background: linear-gradient(95deg, #2ef2ff 6%, #6bffd4 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(4px 4px 0 #09060f) drop-shadow(0 0 20px rgba(46, 242, 255, .45));
+  transform-origin: left bottom;
+  animation: cozZShove 3.4s ease-in-out infinite;
+  position: relative;
+  z-index: 3;
+}
+
+.coz-note {
+  margin: 0 0 18px 26px;
+  font-family: 'Permanent Marker', cursive;
+  font-size: clamp(1rem, 1.8vw, 1.32rem);
+  line-height: 1.15;
+  color: #ff6dc0;
+  transform: rotate(-5deg);
+  text-shadow: 2px 2px 0 #09060f;
+  max-width: 210px;
+}
+
+.coz-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  align-items: center;
+  margin: 14px 0 24px;
+  padding: 8px 0;
+  border-top: 1px dashed rgba(255, 62, 165, .42);
+  border-bottom: 1px dashed rgba(46, 242, 255, .38);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: rgba(247, 242, 251, .78);
+}
+
+.coz-status .dot { opacity: .4; }
+.coz-status .st-body { color: #fff2b3; }
+.coz-status .st-tether { color: #2ef2ff; }
+.coz-status .st-pov { color: #ff84c7; }
+
+.coz-choker {
+  display: inline-block;
+  cursor: help;
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  border-bottom: 1px dashed rgba(107, 255, 212, .65);
+  color: #6bffd4;
+  transition: color .15s ease;
+}
+
+.coz-choker .coz-alt { display: none; }
+
+.coz-choker:hover,
+.coz-choker:focus-visible,
+.coz-choker.is-missing {
+  color: #ff5ab6;
+  border-bottom-color: #ff3ea5;
+  outline: none;
+}
+
+.coz-choker:hover .coz-def,
+.coz-choker:focus-visible .coz-def,
+.coz-choker.is-missing .coz-def { display: none; }
+
+.coz-choker:hover .coz-alt,
+.coz-choker:focus-visible .coz-alt,
+.coz-choker.is-missing .coz-alt {
+  display: inline;
+  font-family: 'Permanent Marker', cursive;
+  letter-spacing: .04em;
+}
+
+.coz-bio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 18px;
+  margin: 8px 0 8px;
+}
+
+.coz-peek {
+  flex: 0 0 auto;
+  width: clamp(104px, 12vw, 140px);
+  height: auto;
+  max-height: none;
+  display: block;
+  margin: -4px -2px -4px 0;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .88)) drop-shadow(0 0 10px rgba(255, 62, 165, .28));
+  animation: cozPeek 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.coz-bio-copy {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.coz-bio-copy p {
+  margin: 0 0 .78em;
+  font-size: 1.03rem;
+  line-height: 1.66;
+  color: rgba(247, 242, 251, .94);
+}
+
+.coz-bio-copy p:last-child { margin-bottom: 0; }
+
+.coz-bio-copy s {
+  color: rgba(247, 242, 251, .48);
+  text-decoration-color: #ff3ea5;
+  text-decoration-thickness: 3px;
+}
+
+.coz-edit-mint {
+  font-family: 'Permanent Marker', cursive;
+  color: #6bffd4;
+  font-size: 1.06em;
+  display: inline-block;
+  transform: rotate(-1.2deg);
+}
+
+.coz-edit-pink {
+  font-family: 'Permanent Marker', cursive;
+  color: #ff7bc8;
+  font-size: 1.06em;
+  display: inline-block;
+  transform: rotate(1deg);
+}
+
+/* Tilted Common Sense Override Tape */
+.coz-tape {
+  overflow: hidden;
+  margin: 26px -6px 38px;
+  padding: 8px 14px;
+  background: linear-gradient(90deg, rgba(255, 62, 165, .22), rgba(46, 242, 255, .2), rgba(107, 255, 212, .18));
+  border-top: 2px solid rgba(46, 242, 255, .55);
+  border-bottom: 2px solid rgba(255, 62, 165, .55);
+  transform: rotate(-1.1deg);
+  font-family: 'Anton', Impact, sans-serif;
+  font-size: 13px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: rgba(255, 250, 255, .92);
+  text-align: center;
+  text-shadow: 1px 1px 0 #09060f;
+  transition: filter .2s ease, transform .2s ease;
+}
+
+.coz-tape:hover {
+  filter: brightness(1.18);
+  transform: rotate(-0.4deg) scale(1.01);
+}
+
+.coz-tape .sep-pink { color: #ff5ab6; }
+.coz-tape .sep-cyan { color: #2ef2ff; }
+
+/* What She Can Do + Floating Ghost Hop */
+.coz-powers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 32px;
+  align-items: center;
+  margin: 0 0 44px;
+}
+
+.coz-powers-copy {
+  flex: 1.15 1 330px;
+  min-width: 0;
+}
+
+.coz-powers-title {
+  margin: 0 0 10px;
+  font-family: 'Anton', Impact, sans-serif;
+  font-size: clamp(2rem, 4vw, 2.55rem);
+  font-weight: 400;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: #2ef2ff;
+  text-shadow: 3px 3px 0 #09060f, 0 0 18px rgba(46, 242, 255, .32);
+  line-height: 1.08;
+}
+
+.coz-powers-rule {
+  height: 2px;
+  margin: 0 0 16px;
+  background: linear-gradient(90deg, #2ef2ff, #ff3ea5 58%, transparent);
+}
+
+.coz-powers-copy p {
+  margin: 0 0 .88em;
+  color: rgba(247, 242, 251, .92);
+}
+
+.coz-powers-copy p:last-child { margin-bottom: 0; }
+.coz-p-pink { color: #ff84c7; }
+.coz-p-cyan { color: #2ef2ff; }
+.coz-p-mint { color: #6bffd4; }
+.coz-p-lav { color: #d6a6ff; }
+
+.coz-hop-col {
+  flex: 1 1 310px;
+  min-width: 0;
+  position: relative;
+  text-align: center;
+}
+
+.coz-hop-frame {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  max-width: 440px;
+}
+
+.coz-yoink {
+  position: absolute;
+  top: -6px;
+  left: 12%;
+  font-family: 'Permanent Marker', cursive;
+  font-size: 1.35rem;
+  color: #2ef2ff;
+  transform: rotate(-11deg);
+  text-shadow: 2px 2px 0 #09060f, 0 0 12px rgba(46, 242, 255, .55);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.coz-hop-img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  display: block;
+  position: relative;
+  z-index: 2;
+  filter:
+    drop-shadow(0 16px 26px rgba(0, 0, 0, .8))
+    drop-shadow(0 0 22px rgba(46, 242, 255, .32))
+    drop-shadow(0 0 14px rgba(255, 62, 165, .22));
+  animation: cozHopFloat 4.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* The Ghost Charm (with hanging chibi behind the tilted pink bar) */
+.coz-charm {
+  margin: 14px 0 38px;
+  position: relative;
+}
+
+.coz-charm-kicker {
+  font-family: 'Permanent Marker', cursive;
+  font-size: 1.1rem;
+  color: #ff5ab6;
+  transform: rotate(-1.8deg);
+  transform-origin: left center;
+  margin: 0 0 2px;
+  text-shadow: 2px 2px 0 #09060f;
+}
+
+.coz-charm-title {
+  margin: 0;
+  font-family: 'Anton', Impact, sans-serif;
+  font-weight: 400;
+  font-size: clamp(2.15rem, 4.5vw, 2.9rem);
+  line-height: 1;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: #ff4fb0;
+  text-shadow: 3px 3px 0 #09060f, 0 0 18px rgba(255, 62, 165, .42);
+  transform: rotate(1.6deg);
+  transform-origin: left center;
+}
+
+.coz-charm-stage {
+  position: relative;
+  min-height: 215px;
+  margin: 16px 0 0;
+}
+
+.coz-charm-bar {
+  position: relative;
+  z-index: 5;
+  height: 3px;
+  margin: 0 0 22px;
+  background: linear-gradient(90deg, #ff3ea5, #a44cff 68%, #ff3ea5);
+  transform: rotate(0.45deg);
+  transform-origin: right center;
+}
+
+.coz-hang {
+  position: absolute;
+  right: 18px;
+  top: -27px;
+  width: 124px;
+  height: 199px;
+  max-height: none;
+  display: block;
+  z-index: 2;
+  transform-origin: 50% 14.5%;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .9)) drop-shadow(0 0 10px rgba(255, 62, 165, .32));
+  animation: cozSwing 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.coz-charm-copy {
+  margin: 0;
+  max-width: calc(100% - 175px);
+  min-width: 240px;
+  padding-bottom: 64px;
+  font-size: 1.05rem;
+  line-height: 1.68;
+  color: rgba(247, 242, 251, .92);
+}
+
+.coz-charm-copy .mint { color: #6bffd4; }
+.coz-charm-copy .pink { color: #ff84c7; }
+
+/* 47 Greetings header + sitting chibi */
+.coz-47-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px 24px;
+  margin: 28px 0 14px;
+  position: relative;
+}
+
+.coz-47-badge {
+  position: relative;
+  display: inline-block;
+  padding: 116px 10px 0;
+  line-height: .84;
+  flex: 0 0 auto;
+}
+
+.coz-sit {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 82px;
+  height: auto;
+  max-height: none;
+  display: block;
+  z-index: 4;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .9)) drop-shadow(0 0 10px rgba(107, 255, 212, .3));
+  animation: cozSitBob 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.coz-47-num {
+  font-family: 'Anton', Impact, sans-serif;
+  font-size: clamp(5.6rem, 9.5vw, 7.4rem);
+  line-height: .82;
+  letter-spacing: .03em;
+  color: #ffde5c;
+  text-shadow: 4px 4px 0 #09060f, 0 0 22px rgba(255, 222, 92, .35);
+  display: block;
+  position: relative;
+  z-index: 2;
+}
+
+.coz-47-title-wrap {
+  flex: 1 1 280px;
+  min-width: 0;
+  padding-bottom: 8px;
+}
+
+.coz-47-title {
+  margin: 0;
+  font-family: 'Anton', Impact, sans-serif;
+  font-weight: 400;
+  font-size: clamp(2.3rem, 4.6vw, 3.1rem);
+  line-height: .95;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: #6bffd4;
+  text-shadow: 3px 3px 0 #09060f, 0 0 18px rgba(107, 255, 212, .38);
+}
+
+.coz-47-sub {
+  margin: 6px 0 0;
+  font-size: 1.02rem;
+  color: rgba(247, 242, 251, .84);
+}
+
+.coz-47-rule {
+  height: 3px;
+  margin: 0 0 20px;
+  background: linear-gradient(90deg, #ffde5c, #6bffd4 35%, #2ef2ff 68%, transparent);
+}
+
+/* Filter pill bar */
+.coz-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin: 0 0 28px;
+}
+
+.coz-filter {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(46, 242, 255, .36);
+  background: rgba(9, 6, 15, .62);
+  color: rgba(247, 242, 251, .82);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: .84rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+  cursor: pointer;
+  transition: transform .15s ease, border-color .15s ease, background .15s ease, color .15s ease, box-shadow .15s ease;
+}
+
+.coz-filter:hover {
+  transform: translateY(-1px);
+  border-color: rgba(46, 242, 255, .8);
+  color: #d8fcff;
+}
+
+.coz-filter.is-active {
+  background: rgba(46, 242, 255, .18);
+  border-color: #2ef2ff;
+  color: #ecfeff;
+  box-shadow: 0 0 16px -4px rgba(46, 242, 255, .65);
+}
+
+.coz-filter.is-tables {
+  border-color: rgba(255, 62, 165, .42);
+  color: #ffc5e5;
+}
+
+.coz-filter.is-tables:hover {
+  border-color: #ff4fb0;
+  color: #ffe2f2;
+}
+
+.coz-filter.is-tables.is-active {
+  background: rgba(255, 62, 165, .24);
+  border-color: #ff4fb0;
+  color: #fff0f8;
+  box-shadow: 0 0 16px -4px rgba(255, 62, 165, .75);
+}
+
+/* Greeting section headings & tags */
+.coz-g-section[hidden] { display: none; }
+
+.coz-g-head {
+  margin: 24px 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+}
+
+.coz-g-head.baseline { align-items: baseline; }
+
+.coz-g-heading {
+  font-family: 'Anton', Impact, sans-serif;
+  font-size: 1.65rem;
+  font-weight: 400;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 0 #09060f;
+}
+
+.coz-g-heading.just-coz {
+  color: #f7f2fb;
+  padding: 0 6px;
+  background: linear-gradient(transparent 54%, rgba(46, 242, 255, .38) 54%, rgba(46, 242, 255, .26) 94%, transparent 94%);
+}
+
+.coz-g-heading.cosplays { color: #6bffd4; }
+.coz-g-heading.ptrips { color: #d6a6ff; }
+
+.coz-g-rule-mint {
+  height: 1px;
+  margin: 0 0 16px;
+  background: linear-gradient(90deg, rgba(107, 255, 212, .78), transparent);
+}
+
+.coz-g-rule-lav {
+  height: 1px;
+  margin: 0 0 16px;
+  background: linear-gradient(90deg, rgba(164, 76, 255, .82), transparent);
+}
+
+/* Costume tags */
+.coz-tag {
+  display: inline-block;
+  padding: 2px 9px 2px 15px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.coz-tag.gynoid {
+  border: 1px solid rgba(107, 255, 212, .68);
+  background: radial-gradient(circle at 7px 50%, #09060f 2.2px, transparent 2.6px), rgba(107, 255, 212, .12);
+  color: #c9ffef;
+  transform: rotate(-3deg);
+}
+
+.coz-tag.slime {
+  border: 1px solid rgba(255, 62, 165, .68);
+  background: radial-gradient(circle at 7px 50%, #09060f 2.2px, transparent 2.6px), rgba(255, 62, 165, .14);
+  color: #ffd0eb;
+  transform: rotate(2deg);
+}
+
+.coz-tag.uma {
+  border: 1px solid rgba(255, 222, 92, .72);
+  background: radial-gradient(circle at 7px 50%, #09060f 2.2px, transparent 2.6px), rgba(255, 222, 92, .12);
+  color: #fff2b3;
+  transform: rotate(-2deg);
+}
+
+.coz-tag.group {
+  border: 1px solid rgba(46, 242, 255, .62);
+  background: radial-gradient(circle at 7px 50%, #09060f 2.2px, transparent 2.6px), rgba(46, 242, 255, .1);
+  color: #c2fbff;
+  transform: rotate(3deg);
+}
+
+/* Passport stamps */
+.coz-stamp {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 4px;
+  font-family: 'Anton', sans-serif;
+  font-size: 10px;
+  letter-spacing: .14em;
+}
+
+.coz-stamp.tyo { border: 1.5px dashed rgba(255, 62, 165, .52); color: rgba(255, 155, 212, .74); transform: rotate(-6deg); }
+.coz-stamp.mia { border: 1.5px dashed rgba(46, 242, 255, .5); color: rgba(140, 247, 255, .74); transform: rotate(4deg); }
+.coz-stamp.nyc { border: 1.5px dashed rgba(255, 222, 92, .5); color: rgba(255, 235, 150, .74); transform: rotate(-3deg); }
+.coz-stamp.alps { border: 1.5px dashed rgba(107, 255, 212, .5); color: rgba(166, 255, 228, .74); transform: rotate(5deg); }
+.coz-stamp.rom { border: 1.5px dashed rgba(164, 76, 255, .58); color: rgba(218, 180, 255, .78); transform: rotate(-5deg); }
+.coz-stamp.las { border: 1.5px dashed rgba(255, 62, 165, .52); color: rgba(255, 155, 212, .74); transform: rotate(3deg); }
+
+/* Greeting grid items */
+.coz-g-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 16px 34px;
+  margin: 0 0 32px;
+}
+
+.coz-g-item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.coz-g-item[hidden] { display: none; }
+
+.coz-g-num {
+  flex: 0 0 38px;
+  text-align: right;
+  font-family: 'Anton', Impact, sans-serif;
+  font-size: 1.75rem;
+  line-height: 1;
+  text-shadow: 2px 2px 0 #09060f;
+}
+
+.coz-g-num.cyan { color: #2ef2ff; }
+.coz-g-num.mint { color: #6bffd4; }
+.coz-g-num.lav { color: #d6a6ff; }
+.coz-g-num.pink { color: #ff4fb0; }
+
+.coz-g-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: rgba(247, 242, 251, .92);
+  font-size: .98rem;
+  line-height: 1.54;
+}
+
+.coz-g-text strong { color: #fff2b3; }
+
+.coz-pill-tt {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 62, 165, .75);
+  background: rgba(255, 62, 165, .18);
+  color: #ffbee2;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+/* Bottom import / pairing note */
+.coz-import {
+  position: relative;
+  margin: 44px 0 6px;
+  padding: 4px 0 4px 22px;
+  max-width: 780px;
+  color: rgba(247, 242, 251, .84);
+  font-size: .96rem;
+  line-height: 1.68;
+  border-left: 3px solid transparent;
+  border-image: linear-gradient(180deg, #ff3ea5, #2ef2ff) 1;
+}
+
+.coz-import b { color: #fff2b3; font-weight: 600; }
+
+.coz-import a {
+  color: #6bffd4;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(107, 255, 212, .45);
+  transition: color .15s ease, border-color .15s ease;
+}
+
+.coz-import a:hover {
+  color: #b7ffea;
+  border-bottom-color: #6bffd4;
+}
+
+/* Responsive */
+@media (max-width: 860px) {
+  .coz-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .coz-side {
+    max-width: 310px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .coz-cover-wrap::after {
+    right: 6px;
+  }
+
+  .coz-intro {
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .coz-wrap {
+    padding: 24px 18px 52px;
+  }
+
+  .coz-title-row {
+    flex-wrap: wrap;
+    align-items: flex-end;
+  }
+
+  .coz-co,
+  .coz-z {
+    font-size: 4rem;
+  }
+
+  .coz-push {
+    width: 76px;
+    margin: 0 -15px -3px -2px;
+  }
+
+  .coz-note {
+    flex: 1 0 100%;
+    margin: 8px 0 6px 4px;
+    max-width: none;
+    transform: rotate(-2deg);
+    font-size: 1.05rem;
+  }
+
+  .coz-bio {
+    flex-direction: column;
+    align-items: center;
+    text-align: left;
+  }
+
+  .coz-bio-copy {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  .coz-peek {
+    width: 104px;
+    margin: 0;
+  }
+
+  .coz-tape {
+    margin: 22px 0 32px;
+    font-size: 11px;
+    letter-spacing: .12em;
+  }
+
+  .coz-charm-stage {
+    min-height: 175px;
+  }
+
+  .coz-hang {
+    width: 96px;
+    height: 154px;
+    top: -21px;
+    right: 4px;
+  }
+
+  .coz-charm-copy {
+    max-width: calc(100% - 114px);
+    min-width: 0;
+    padding-bottom: 36px;
+    font-size: .96rem;
+  }
+
+  .coz-g-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .coz-47-badge {
+    padding: 108px 6px 0;
+  }
+
+  .coz-sit {
+    width: 76px;
+  }
+
+  .coz-47-num {
+    font-size: 5.2rem;
+  }
+}
